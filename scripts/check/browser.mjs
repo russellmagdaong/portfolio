@@ -133,6 +133,11 @@ export async function openPage(path, opts = {}) {
       await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
       await wait(150);
     },
+    /** Turns the screen (or resizes the window) to width x height, keeping touch as it was opened. */
+    async resize(w, h) {
+      await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: touch ? 3 : 1, mobile: touch || w < 600 });
+      await wait(400);
+    },
     /**
      * A touch on the screen, as a finger makes it: type is 'touchStart', 'touchMove', 'touchEnd'
      * or 'touchCancel', points every finger still down ({ x, y, id }; none for the last touchEnd).

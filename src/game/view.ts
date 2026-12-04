@@ -1,3 +1,4 @@
+import { onPadLayout, padLayout } from './device';
 /**
  * The low-resolution canvas and how it is enlarged.
  *
@@ -10,6 +11,8 @@ export class View {
   readonly ctx: CanvasRenderingContext2D;
   /** Device pixels per art pixel. */
   scale = 1;
+  /** Extra whole steps of enlargement on top of the fitted scale (the keypad's ZOOM IN). */
+  zoomSteps = 0;
   /** CSS pixels per art pixel. */
   cssScale = 1;
   /** How much of the world shows, in art pixels. */
@@ -31,6 +34,7 @@ export class View {
     this.ctx = ctx;
     new ResizeObserver(() => this.resize()).observe(stage);
     matchMedia('(resolution: 1dppx)').addEventListener?.('change', () => this.resize());
+    onPadLayout(() => this.resize());
     this.resize();
   }
 
@@ -40,10 +44,11 @@ export class View {
     const dpr = window.devicePixelRatio || 1;
     const devW = Math.round(box.width * dpr);
     const devH = Math.round(box.height * dpr);
-    // At least 320x180 art pixels must fit (240 wide on a phone held upright, where the
-    // scene is a square on top of the text and would otherwise be tiny).
-    const minW = window.innerWidth < window.innerHeight ? 240 : 320;
-    this.scale = Math.max(1, Math.floor(Math.min(devW / minW, devH / 180)));
+    // At least 320x180 art pixels must fit (240 wide in a narrow window held upright, where the
+    // scene is a square on top of the text and would otherwise be tiny; 180 on a phone with
+    // the keypad, where the room is closer so its boards can be read on the wall).
+    const minW = padLayout() === 'upright' ? 180 : window.innerWidth < window.innerHeight ? 240 : 320;
+    this.scale = Math.max(1, Math.floor(Math.min(devW / minW, devH / 180))) + this.zoomSteps;
     this.cssScale = this.scale / dpr;
     this.width = Math.min(this.world.width, Math.ceil(devW / this.scale));
     this.height = Math.min(this.world.height, Math.ceil(devH / this.scale));

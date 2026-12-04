@@ -276,3 +276,18 @@ html.game[data-pad="handheld"] .pad-go {
 html.game[data-pad="handheld"] .pad-go:not([data-open]) {
   display: none;
 }
+
+/* The boards are sized in the art for 5-pixel letters: with the keypad the room is close enough to
+   read them at that size, so the letters keep to the art's own (as on a phone on its side,
+   src/styles/game.css), rather than the 15px floor that runs them off their boards. */
+html.game[data-pad] .show.in-world:not([data-fit]) {
+  font-size: calc(var(--px) * 5);
+}
+
+html.game[data-pad] .show.in-world .show-heading {
+  font-size: calc(var(--px) * 7.5);
+}
+
+html.game[data-pad] .show.in-world[data-fit] .show-heading {
+  font-size: 1.5em;
+}

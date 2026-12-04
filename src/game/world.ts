@@ -6,6 +6,7 @@
  * The block is moved, not copied: in the game it lives in the stage, and in the
  * text version it goes back to its place in the page.
  */
+import { onPadLayout, padLayout } from './device';
 import type { Slice } from './types';
 import type { View } from './view';
 import { gameOn } from './view';
@@ -45,6 +46,7 @@ export class World {
     this.sync();
     document.addEventListener('game-mode', () => this.sync());
     UPRIGHT.addEventListener('change', () => this.sync());
+    onPadLayout(() => this.sync());
   }
 
   /** The show under a point of the stage, if the point lands on one. */
@@ -53,12 +55,12 @@ export class World {
   }
 
   /**
-   * In the game the blocks sit in the stage. In the text version, and on a phone held
-   * upright (where a board on the wall would be too small to read), they stay in the
-   * page, under the scene.
+   * In the game the blocks sit in the stage. In the text version, and in a narrow window held
+   * upright with a mouse (where a board on the wall would be too small to read), they stay in
+   * the page, under the scene. With the keypad they stay on the wall: the room is closer there.
    */
   private sync() {
-    const game = gameOn() && !UPRIGHT.matches;
+    const game = gameOn() && (!UPRIGHT.matches || padLayout() !== null);
     for (const p of this.placed) {
       if (game && p.el.parentElement !== this.layer) {
         this.layer.append(p.el);
