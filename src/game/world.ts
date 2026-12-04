@@ -59,15 +59,17 @@ export class World {
    * upright with a mouse (where a board on the wall would be too small to read), they stay in
    * the page, under the scene. With the keypad they stay on the wall: the room is closer there.
    */
-  private sync() {
+  sync() {
     const game = gameOn() && (!UPRIGHT.matches || padLayout() !== null);
     for (const p of this.placed) {
-      if (game && p.el.parentElement !== this.layer) {
+      // A board opened to read (the keypad's READ) is read in its panel, then goes back up.
+      const onWall = game && !p.home.hasAttribute('data-open');
+      if (onWall && p.el.parentElement !== this.layer) {
         this.layer.append(p.el);
         p.el.classList.add('in-world');
         p.last = '';
         p.fitAt = 0;
-      } else if (!game && p.el.parentElement !== p.home) {
+      } else if (!onWall && p.el.parentElement !== p.home) {
         p.home.append(p.el);
         p.el.classList.remove('in-world');
         p.el.removeAttribute('style');

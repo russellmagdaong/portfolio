@@ -222,13 +222,20 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   /** The board zoomed in on, while zoomed. */
   let zoomed: Slice | null = null;
   const boards = sliceStarting(cfg.slices, 'show:');
+  /** A board's panel, for reading one too big for the screen (src/components/game/Show.astro). */
+  const panelOf = (s: Slice) => `board-${s.name.slice('show:'.length)}`;
+  /** What A does at a board: zoom in on one that fits the screen, open one that does not to read. */
+  const boardAction = (s: Slice): 'zoom' | 'read' | null => {
+    if (s.width > view.width || s.height > view.height) return ui.panels.has(panelOf(s)) ? 'read' : null;
+    return stepsFor(s) ? 'zoom' : null;
+  };
   /** The board he is at (with the keypad only): the nearest whose edges are within reach. */
   const boardHere = (): Slice | null => {
     if (padLayout() === null) return null;
     let best: Slice | null = null;
     let score = Infinity;
     for (const s of boards) {
-      if (x < s.x - REACH || x > s.x + s.width + REACH || !stepsFor(s)) continue;
+      if (x < s.x - REACH || x > s.x + s.width + REACH || !boardAction(s)) continue;
       const d = Math.abs(x - (s.x + s.width / 2));
       if (d < score) [score, best] = [d, s];
     }
@@ -262,8 +269,12 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   const toggleZoom = () => {
     if (zoomed) return zoomOut();
     const s = boardHere();
-    if (s) zoomIn(s);
+    if (!s) return;
+    if (boardAction(s) === 'read') ui.panels.open(panelOf(s));
+    else zoomIn(s);
   };
+  // A board read in its panel comes off the wall while it is open (src/game/world.ts).
+  ui.panels.onChange(() => world.sync());
   ui.zoom?.addEventListener('click', () => {
     ui.stage.focus({ preventScroll: true });
     toggleZoom();
@@ -353,6 +364,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   const tipOf = (s: Slice) => String(s.data.tip ?? s.name.slice('prop:'.length));
   /** The thing he is at: an open panel, the thing in reach, or the nearest board or prop within a few steps. */
   const spotHere = (): string | null => {
+    if (ui.panels.current?.startsWith('board-')) return ui.panels.current.slice('board-'.length);
     if (ui.panels.current) return ui.panels.current;
     if (near) return near.opens;
     let best: string | null = null;
@@ -387,7 +399,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   // --- Keys ---
   onPress((code, event) => {
     if (!gameOn() || warping) return;
-    // The keypad's B with a panel open shuts it (the keyboard's E never reaches here then).
+    // The keypad's A with a panel open shuts it (the keyboard's E never reaches here then).
     if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     // Any move puts the room back from a zoom.
     if (zoomed && [...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down].includes(code)) zoomOut();
@@ -728,7 +740,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       const show = atExit() && !leaving && !warping;
       if (ui.exit.hidden === show) ui.exit.hidden = !show;
       if (show) {
-        const key = showPrompt ? '' : padLayout() ? '<kbd class="pad-cap">B</kbd> ' : ui.touch() ? '' : '<kbd>E</kbd> ';
+        const key = showPrompt ? '' : padLayout() ? '<kbd class="pad-cap">A</kbd> ' : ui.touch() ? '' : '<kbd>E</kbd> ';
         const html = `${key}Exit to the street`;
         if (ui.exit.innerHTML !== html) ui.exit.innerHTML = html;
         const p = view.toStage(x - cx, y - z - camY - 38);
@@ -738,7 +750,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     ui.prompt.hidden = !showPrompt;
     if (near && showPrompt) {
       // Over his head, so it never covers the signs and marquees over the thing itself.
-      const html = padLayout() ? `<kbd class="pad-cap">B</kbd> ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
+      const html = padLayout() ? `<kbd class="pad-cap">A</kbd> ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
       if (ui.prompt.innerHTML !== html) ui.prompt.innerHTML = html;
       const p = view.toStage(x - cx, y - z - camY - 38);
       placeTag(ui.prompt, p.x, p.y);
@@ -749,8 +761,9 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       const board = zoomed ?? (!warping && !leaving && !ui.panels.current ? boardHere() : null);
       if (ui.zoom.hidden === !!board) ui.zoom.hidden = !board;
       if (board) {
-        const text = zoomed ? 'ZOOM OUT' : 'ZOOM IN';
-        if (ui.zoom.textContent !== text) ui.zoom.textContent = text;
+        const word = zoomed ? 'ZOOM OUT' : boardAction(board) === 'read' ? 'READ' : 'ZOOM IN';
+        const html = `<kbd class="pad-cap">A</kbd> ${word}`;
+        if (ui.zoom.innerHTML !== html) ui.zoom.innerHTML = html;
         // Over the board's top edge; while zoomed the board fills the room, so at the top of it.
         const p = view.toStage(board.x + board.width / 2 - cx, board.y - camY - 3);
         placeTag(ui.zoom, p.x, zoomed ? Math.max(p.y, ui.zoom.offsetHeight + 6) : p.y);

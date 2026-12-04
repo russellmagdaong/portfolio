@@ -38,7 +38,7 @@ const posterFill = (p) =>
 test('in front of the poster, ZOOM IN shows', async () => {
   const p = await atPoster();
   try {
-    assert.equal(await zoomShown(p), 'ZOOM IN');
+    assert.equal(await zoomShown(p), 'A ZOOM IN');
   } finally {
     await p.close();
   }
@@ -53,28 +53,28 @@ test('ZOOM IN enlarges the board until it fills most of the width', async () => 
     const { fill, off } = await posterFill(p);
     assert.ok(fill >= 0.7, `poster is ${Math.round(fill * 100)}% of the width`);
     assert.ok(off <= 0.1, `poster is ${Math.round(off * 100)}% off centre`);
-    assert.equal(await zoomShown(p), 'ZOOM OUT');
+    assert.equal(await zoomShown(p), 'A ZOOM OUT');
   } finally {
     await p.close();
   }
 });
 
-test('B zooms back out', async () => {
+test('A zooms back out', async () => {
   const p = await atPoster();
   try {
     await tap(p, '[data-zoom]');
     assert.ok((await zoom(p)) >= 1);
-    await tap(p, '.pad-b');
+    await tap(p, '.pad-a');
     assert.equal(await zoom(p), 0);
   } finally {
     await p.close();
   }
 });
 
-test('B at a board zooms in', async () => {
+test('A at a board zooms in', async () => {
   const p = await atPoster();
   try {
-    await tap(p, '.pad-b');
+    await tap(p, '.pad-a');
     assert.ok((await zoom(p)) >= 1);
   } finally {
     await p.close();

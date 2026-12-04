@@ -4,6 +4,8 @@
  * game it is laid over the scene's show:<id> slice (src/game/world.ts), so it is
  * read there with no window to open. In the text version it is a section of the page.
  * Keep it short: it has to fit the slice. No scripts that look for it by id.
+ * With the keypad, a board too big for the screen opens as a panel to read (board-<id>,
+ * src/game/scene.ts): its home here is that panel.
  */
 interface Props {
   id: string;
@@ -23,9 +25,13 @@ interface Props {
 const { id, title, look = 'paper', fit = false, note } = Astro.props;
 ---
 
-<section class="show-home gpanel" data-show-home={id} aria-labelledby={`show-${id}-title`}>
+<section id={`board-${id}`} class="show-home gpanel" data-show-home={id} data-panel aria-labelledby={`show-${id}-title`}>
   <header class="gpanel-head">
-    <h2 id={`show-${id}-title`} class="gpanel-title">{title}</h2>
+    <h2 id={`show-${id}-title`} class="gpanel-title" tabindex="-1" data-panel-title>{title}</h2>
+    <button type="button" class="gpanel-close show-close" data-panel-close aria-label={`Close ${title}`}>
+      <span aria-hidden="true">Esc</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true" class="size-4"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" d="M5 5l10 10M15 5L5 15"></path></svg>
+    </button>
   </header>
   <div
     class="show gpanel-body"

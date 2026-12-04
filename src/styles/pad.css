@@ -314,7 +314,7 @@ html.game .stage .prompt.zoom-tag:active {
   box-shadow: 0 2px 0 #b39a1e;
 }
 
-/* B in a prompt: the keypad's red button, as a small round cap. */
+/* A in a prompt: the keypad's yellow button, as a small round cap. */
 html.game[data-pad] .stage .prompt kbd.pad-cap {
   display: inline-grid;
   place-items: center;
@@ -324,8 +324,49 @@ html.game[data-pad] .stage .prompt kbd.pad-cap {
   font: inherit;
   line-height: 1;
   color: #0d0b1a;
-  background: #ff4d6d;
+  background: #ffe24d;
   border: 0;
   border-radius: 50%;
-  box-shadow: inset 0 -2px 0 #a3203f;
+  box-shadow: inset 0 -2px 0 #b39a1e;
+}
+
+/* The mirror over the room: the room is only part of the screen here, so the photo takes the
+   panel's own height (not the window's), with DE-PIXELATE always in view under it. */
+html.game[data-pad] .gpanel-quiet[data-open] {
+  height: 100%;
+}
+
+html.game[data-pad] .gpanel-quiet .gpanel-body {
+  flex: 1;
+  container-type: size;
+  overflow: hidden;
+}
+
+html.game[data-pad] .mirror {
+  height: 100%;
+  gap: 10px;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+html.game[data-pad] .mirror-frame {
+  align-self: center;
+  width: min(100%, calc((100cqh - 3.25rem - 10px - 8px) * 0.667));
+}
+
+html.game[data-pad] .mirror-btn {
+  min-width: 12rem;
+  height: 3.25rem;
+  font-size: 24px;
+}
+
+/* A board's home is a panel only in the game (read with the keypad's A): the text page has no close. */
+html:not(.game) .show-close {
+  display: none;
+}
+
+/* On the yellow ZOOM / READ plate the A cap is drawn dark, so it still reads as a key. */
+html.game[data-pad] .stage .prompt.zoom-tag kbd.pad-cap {
+  color: #ffe24d;
+  background: #0d0b1a;
+  box-shadow: none;
 }
