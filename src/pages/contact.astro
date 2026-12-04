@@ -14,7 +14,16 @@ import { sceneConfig } from '../game/config';
 // and a postmark in its top right corner, which the text keeps clear of.
 ---
 
-<Game title="Contact" config={sceneConfig('post-office')} here={[{ id: 'contact', label: 'Write a letter' }]}>
+<Game
+  title="Contact"
+  config={sceneConfig('post-office')}
+  here={[{ id: 'contact', label: 'Write a letter' }]}
+  go={[
+    { id: 'socials', label: 'Socials' },
+    { id: 'contact', label: 'Write a letter' },
+    { id: 'testimonials', label: 'Testimonials' },
+  ]}
+>
   <Show id="socials" title="Find me">
     {/* Two by two: four in a column ran off the bottom of the board. */}
     <ul class="show-links show-links-grid">

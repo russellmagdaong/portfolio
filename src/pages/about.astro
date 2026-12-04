@@ -13,7 +13,15 @@ const thesis = await getEntry('projects', 'odin');
 if (!thesis) throw new Error('src/content/projects/odin.md is missing');
 ---
 
-<Game title="About" config={sceneConfig('school')}>
+<Game
+  title="About"
+  config={sceneConfig('school')}
+  go={[
+    { id: 'about', label: 'About' },
+    { id: 'profile', label: 'Profile' },
+    { id: 'thesis', label: 'Thesis' },
+  ]}
+>
   <Show id="about" title="About me" note="4th year · FEU Tech" fit>
     {about.paragraphs.map((paragraph, i) => <p class:list={['show-p', { 'show-lead': i === 0 }]}>{paragraph}</p>)}
   </Show>

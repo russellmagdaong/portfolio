@@ -34,9 +34,11 @@ interface Props {
   config?: GameConfig;
   /** The things here, in the order of the "Here" list: panel ids (or building ids on the map) and their names. */
   here?: PadItem[];
+  /** The keypad's quick access (src/components/game/Pad.astro), in the order the things stand; the Here list when left out. */
+  go?: PadItem[];
 }
 
-const { title, description = site.description, config, here = [] } = Astro.props;
+const { title, description = site.description, config, here = [], go } = Astro.props;
 // data-scene on <html> picks the scene's look for its panels and popups (src/styles/game.css,
 // "Scene themes"): the place's id, or 'hub' on the street.
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · I build games that teach things`;
@@ -226,7 +228,7 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
       </div>
 
       {/* On a touch screen: the keypad (src/components/game/Pad.astro). */}
-      {config && <Pad here={here} kind={config.kind} />}
+      {config && <Pad here={go ?? here} kind={config.kind} />}
 
       {/* The text version: the whole portfolio as one page (src/components/text/TextSite.astro). */}
       {config && <TextSite />}

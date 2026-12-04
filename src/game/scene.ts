@@ -398,15 +398,30 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     warpOut();
   });
 
-  // Buttons that name a thing: run to it and open it, or just open the panel.
+  // Buttons that name a thing: run to it and open it. A board or a prop: run to it and stop there.
+  // A group (the keypad's Hobbies, data-go-to="music,games,..."): run to the middle of them all.
+  const sliceOf = (id: string) =>
+    cfg.slices.find((s) => s.name === `show:${id}`) ?? props.find((p) => tipOf(p.slice) === id)?.slice;
   ui.goButtons.forEach((button) =>
     button.addEventListener('click', () => {
       const id = button.dataset.go ?? '';
       const t = things.find((thing) => thing.opens === id);
       if (warping) return;
+      const group = (button.dataset.goTo ?? '').split(',').filter(Boolean).map(sliceOf).filter((s): s is Slice => !!s);
+      const slice = group.length ? undefined : sliceOf(id);
       if (t) {
         ui.stage.focus({ preventScroll: true });
         goTo(t);
+      } else if (group.length) {
+        const x0 = Math.min(...group.map((s) => s.x));
+        const x1 = Math.max(...group.map((s) => s.x + s.width));
+        const y0 = Math.min(...group.map((s) => s.y));
+        const y1 = Math.max(...group.map((s) => s.y + s.height));
+        ui.stage.focus({ preventScroll: true });
+        go(frontOf({ ...group[0], x: x0, y: y0, width: x1 - x0, height: y1 - y0 }));
+      } else if (slice) {
+        ui.stage.focus({ preventScroll: true });
+        go(frontOf(slice));
       } else ui.panels.open(id);
     }),
   );

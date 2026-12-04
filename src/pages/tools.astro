@@ -20,7 +20,16 @@ const mask = (icon: string) => {
 // the text still fits (it shrinks), but resize the slice to keep the board snug.
 ---
 
-<Game title="Tools" config={sceneConfig('store')}>
+<Game
+  title="Tools"
+  config={sceneConfig('store')}
+  go={[
+    { id: 'tools-games', label: 'Games' },
+    { id: 'tools-web', label: 'Web' },
+    { id: 'tools-backend-and-data', label: 'Backend' },
+    { id: 'tools-also-comfortable-in', label: 'Also' },
+  ]}
+>
   {
     tools.map((group) => (
       <Show id={`tools-${slug(group.group)}`} title={group.group} look="shelf" fit={7}>

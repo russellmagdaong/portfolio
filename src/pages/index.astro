@@ -23,7 +23,17 @@ const results: Record<string, string[]> = {
 };
 ---
 
-<Game config={sceneConfig('home')} here={[{ id: 'mirror', label: 'Mirror: de-pixelate me' }]}>
+<Game
+  config={sceneConfig('home')}
+  here={[{ id: 'mirror', label: 'Mirror: de-pixelate me' }]}
+  go={[
+    { id: 'corkboard', label: 'Corkboard' },
+    { id: 'mirror', label: 'Mirror' },
+    { id: 'poster', label: 'Poster' },
+    { id: 'pc', label: 'PC' },
+    { id: 'hobbies', label: 'Hobbies', spots: ['music', 'games', 'video', 'ctf', 'hackathons'] },
+  ]}
+>
   <Show id="poster" title={site.name}>
     <p><strong>{site.role}</strong></p>
     <p class="mt-[0.5em]">{site.description}</p>
