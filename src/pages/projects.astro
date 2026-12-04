@@ -30,9 +30,11 @@ const here = [
     group.items.map(({ project }) => ({
       id: project.id,
       label: group.id === 'now-building' ? `${project.data.title} · now building` : project.data.title,
+      // The keypad's grid has a third of the width for each: the name alone.
+      short: project.data.title,
     })),
   ),
-  { id: 'runner', label: 'Runner minigame' },
+  { id: 'runner', label: 'Runner minigame', short: 'Runner' },
 ];
 ---
 

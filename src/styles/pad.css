@@ -315,7 +315,7 @@ html.game .stage .prompt.zoom-tag:active {
 }
 
 /* B in a prompt: the keypad's red button, as a small round cap. */
-html.game .stage kbd.pad-cap {
+html.game[data-pad] .stage .prompt kbd.pad-cap {
   display: inline-grid;
   place-items: center;
   width: 1.3em;

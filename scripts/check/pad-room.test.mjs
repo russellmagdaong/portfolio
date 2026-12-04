@@ -71,3 +71,31 @@ test('rotating keeps boards in the room and releases keys', async () => {
     await p.close();
   }
 });
+
+const fill = `(() => {
+  const s = document.querySelector('[data-stage]').getBoundingClientRect();
+  const c = document.querySelector('[data-canvas]').getBoundingClientRect();
+  return { tall: c.height / s.height, gapBelow: s.bottom - c.bottom };
+})()`;
+
+test('on its side the room fills most of the height (phone and tablet)', async () => {
+  for (const [width, height] of [[844, 390], [1180, 820]]) {
+    const p = await openPage('/', { mode: 'game', width, height, touch: true });
+    try {
+      const { tall } = await p.evaluate(fill);
+      assert.ok(tall >= 0.8, `${width}x${height}: the room is ${Math.round(tall * 100)}% of the height`);
+    } finally {
+      await p.close();
+    }
+  }
+});
+
+test('upright the room stands on the deck, with no gap under it', async () => {
+  const p = await openPage('/', { mode: 'game', width: 390, height: 844, touch: true });
+  try {
+    const { gapBelow } = await p.evaluate(fill);
+    assert.ok(gapBelow <= 1, `${gapBelow}px between the room and the deck`);
+  } finally {
+    await p.close();
+  }
+});

@@ -56,8 +56,10 @@ export class View {
     const devH = Math.round(box.height * dpr);
     // At least 320x180 art pixels must fit (240 wide in a narrow window held upright, where the
     // scene is a square on top of the text and would otherwise be tiny; 180 on a phone with
-    // the keypad, where the room is closer so its boards can be read on the wall).
-    const minW = padLayout() === 'upright' ? 180 : window.innerWidth < window.innerHeight ? 240 : 320;
+    // the keypad, where the room is closer so its boards can be read on the wall; 240 between
+    // a handheld's grips, so the room fills the height rather than leaving bands above and below).
+    const pad = padLayout();
+    const minW = pad === 'upright' ? 180 : pad === 'handheld' ? 240 : window.innerWidth < window.innerHeight ? 240 : 320;
     this.baseScale = Math.max(1, Math.floor(Math.min(devW / minW, devH / 180)));
     this.scale = this.baseScale + this.zoomSteps;
     this.cssScale = this.scale / dpr;
@@ -71,7 +73,9 @@ export class View {
     const cssH = (this.height * this.scale) / dpr;
     // Centre on a whole device pixel.
     this.left = Math.max(0, Math.round((devW - this.width * this.scale) / 2)) / dpr;
-    this.top = Math.max(0, Math.round((devH - this.height * this.scale) / 2)) / dpr;
+    // Upright with the keypad the room stands on the deck: what is left over goes above it, under the HUD.
+    const spare = Math.max(0, devH - this.height * this.scale);
+    this.top = (pad === 'upright' ? spare : Math.round(spare / 2)) / dpr;
     Object.assign(this.canvas.style, {
       width: `${cssW}px`,
       height: `${cssH}px`,
