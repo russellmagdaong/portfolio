@@ -25,7 +25,7 @@ const GRAVITY = 620;
 const upright = () => matchMedia('(orientation: portrait) and (max-width: 820px)').matches;
 
 /**
- * The text side's moving picture: the text page's six panels (corkboard, chalkboard, cabinet,
+ * The text side's moving picture: the text page's six panels (corkboard, TV set, cabinet,
  * pegboard, display case, airmail form) scrolling slowly up behind its card, as if someone were
  * reading down the page. As many columns as cover the side at its widest, each starting on a
  * different panel and running at its own speed, so the side reads as a wall of pages. Copied from the page itself, so it always shows what the page says; only

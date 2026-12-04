@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T00:00:00Z",
+  "title": "Design System: RUSSM",
+  "extensions": {
+    "colorMeta": {
+      "sign-home": { "role": "primary", "displayName": "Home Neon Cyan", "canonical": "#46e6e1", "tonalRamp": ["#0b2a2c", "#19787f", "#1d9aa0", "#2cbcbd", "#46e6e1", "#7aeeea", "#aef5f2", "#e0fcfb"] },
+      "sign-school": { "role": "primary", "displayName": "School Neon Violet", "canonical": "#be6eff", "tonalRamp": ["#1f0c33", "#602c96", "#7d3fc0", "#9d55e6", "#be6eff", "#cf95ff", "#e0bcff", "#f3e6ff"] },
+      "sign-arcade": { "role": "primary", "displayName": "Arcade Neon Pink", "canonical": "#ff4f9a", "tonalRamp": ["#2e0a1b", "#961e5a", "#c4307a", "#e8408c", "#ff4f9a", "#ff80b6", "#ffb3d3", "#ffe5f0"] },
+      "sign-store": { "role": "primary", "displayName": "Store Neon Green", "canonical": "#7cf05a", "tonalRamp": ["#0f2a0c", "#28783c", "#46a43a", "#62cc49", "#7cf05a", "#a0f485", "#c5f8b2", "#ebfde4"] },
+      "sign-trophy-shop": { "role": "primary", "displayName": "Trophy Shop Neon Yellow", "canonical": "#ffe24d", "tonalRamp": ["#2e2808", "#96781e", "#c4a42c", "#e8c63c", "#ffe24d", "#ffea80", "#fff2b3", "#fffbe5"] },
+      "sign-post-office": { "role": "primary", "displayName": "Post Office Neon Red", "canonical": "#ff463c", "tonalRamp": ["#2e0b0a", "#8c1c24", "#bc2a2a", "#e63a33", "#ff463c", "#ff7a72", "#ffaea9", "#ffe3e1"] },
+      "press-yellow": { "role": "secondary", "displayName": "Press Yellow", "canonical": "#ffe91f", "tonalRamp": ["#2e2a05", "#7a6e0a", "#b3a20f", "#e0cb15", "#ffe91f", "#fff066", "#fff6a3", "#fffce0"] },
+      "ink-ground": { "role": "neutral", "displayName": "Ink Ground", "canonical": "#0d0b1a", "tonalRamp": ["#05040b", "#0d0b1a", "#171433", "#221d4a", "#33296b", "#4a3a85", "#6b4f9e", "#9a88c2"] },
+      "night-card": { "role": "neutral", "displayName": "Night Card", "canonical": "#171433", "tonalRamp": ["#0d0b1a", "#171433", "#221d4a", "#33296b", "#4a3a85", "#6b4f9e", "#9a88c2", "#d4cce8"] },
+      "sky-high": { "role": "neutral", "displayName": "Sky High", "canonical": "#221d4a", "tonalRamp": ["#0d0b1a", "#171433", "#221d4a", "#33296b", "#4a3a85", "#6b4f9e", "#966eaa", "#d4cce8"] },
+      "concrete-rule": { "role": "neutral", "displayName": "Concrete Rule", "canonical": "#35354c", "tonalRamp": ["#1a1926", "#262538", "#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9", "#e2e3ec"] },
+      "concrete-reading": { "role": "neutral", "displayName": "Concrete Reading", "canonical": "#b3b6c9", "tonalRamp": ["#1a1926", "#262538", "#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9", "#e2e3ec"] },
+      "concrete-soft": { "role": "neutral", "displayName": "Concrete Soft", "canonical": "#8c8fa8", "tonalRamp": ["#1a1926", "#262538", "#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9", "#e2e3ec"] },
+      "heading-white": { "role": "neutral", "displayName": "Heading White", "canonical": "#ffffff", "tonalRamp": ["#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9", "#d5d7e2", "#eeeef4", "#ffffff"] },
+      "plate-steel": { "role": "neutral", "displayName": "Plate Steel", "canonical": "#1a1926", "tonalRamp": ["#0d0c14", "#1a1926", "#262538", "#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9"] },
+      "plate-line": { "role": "neutral", "displayName": "Plate Line", "canonical": "#4b4c64", "tonalRamp": ["#1a1926", "#262538", "#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9", "#e2e3ec"] },
+      "plate-edge": { "role": "neutral", "displayName": "Plate Edge", "canonical": "#686a84", "tonalRamp": ["#1a1926", "#262538", "#35354c", "#4b4c64", "#686a84", "#8c8fa8", "#b3b6c9", "#e2e3ec"] },
+      "sodium-label": { "role": "secondary", "displayName": "Sodium Label", "canonical": "#ffcd78", "tonalRamp": ["#2e1a08", "#783c16", "#c46824", "#ffa040", "#ffcd78", "#ffdc9c", "#ffeebe", "#fff8e8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Mode chooser headings at wide screens. Title face: Jersey 10 now; Russm Sign (16/24/32/48/64px only) pending Russell's approval." },
+      "headline": { "displayName": "Headline", "purpose": "Letter greeting, chapter titles, project names; uppercase, 32px at 900px and below." },
+      "title": { "displayName": "Title", "purpose": "Sub-headings inside a chapter, the P.S. heading, the street caption." },
+      "body-lead": { "displayName": "Body Lead", "purpose": "First paragraph of the letter and of chapter prose, in white." },
+      "body": { "displayName": "Body", "purpose": "Running prose in concrete reading, column capped near 64ch." },
+      "body-small": { "displayName": "Body Small", "purpose": "Meta, details, captions, form status in concrete soft." },
+      "label": { "displayName": "Label", "purpose": "Nav, buttons (22px), postmarks, fact and field labels, footer (20px)." }
+    },
+    "shadows": [
+      { "name": "key-lip", "value": "0 4px 0 #000", "purpose": "The straight lip under a button; collapses as the button moves down 4px when pressed. The only hard shadow on the reading surface." },
+      { "name": "nav-current", "value": "inset 0 -3px 0 var(--sign)", "purpose": "Underline marking the current chapter in the nav; a marker, not elevation." }
+    ],
+    "motion": [
+      { "name": "wipe-in", "value": "clip-path inset 0.5s steps(6), 70ms stagger", "purpose": "Content wipes in top to bottom as it scrolls into view." },
+      { "name": "press", "value": "translate/box-shadow 90ms steps(2, end)", "purpose": "A button moving down onto its lip." },
+      { "name": "nav-slide", "value": "translate 240ms cubic-bezier(0.2, 0.7, 0.2, 1)", "purpose": "The fixed nav sliding in once the street front leaves view." },
+      { "name": "here-blink", "value": "outline 2.8s steps(1)", "purpose": "The 'Russell was here' mark blinking on the place he last stood in the game." },
+      { "name": "sprite-frames", "value": "steps(1, end) infinite, per-frame Aseprite durations", "purpose": "Animated sprites play their own frames; hover swaps to the lit row." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "900px" },
+      { "name": "street-fits", "value": "960px" },
+      { "name": "nav-menu", "value": "1180px" },
+      { "name": "street-3x", "value": "1400px" },
+      { "name": "single-column-lists", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The thing to press: press yellow with a straight 4px lip.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Play it</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; font-family: \"Jersey 10\", sans-serif; font-size: 22px; line-height: 1; white-space: nowrap; border: 2px solid #0d0b1a; border-radius: 0; box-shadow: 0 4px 0 #000; cursor: pointer; transition: translate 90ms steps(2, end), box-shadow 90ms steps(2, end); } .ds-btn-primary { color: #0d0b1a; background: #ffe91f; } .ds-btn-primary:hover { background: #ffffff; } .ds-btn:active { translate: 0 4px; box-shadow: 0 0 0 #000; } .ds-btn:focus-visible { outline: 3px solid #ffe91f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "A secondary action on night card with a concrete border; same lip.",
+      "html": "<button class=\"ds-btn-line\">Source</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-family: \"Jersey 10\", sans-serif; font-size: 22px; line-height: 1; color: #ffffff; background: #171433; border: 2px solid #35354c; border-radius: 0; box-shadow: 0 4px 0 #000; cursor: pointer; transition: translate 90ms steps(2, end), box-shadow 90ms steps(2, end); } .ds-btn-line:hover { border-color: #ffffff; } .ds-btn-line:active { translate: 0 4px; box-shadow: 0 0 0 #000; } .ds-btn-line:focus-visible { outline: 3px solid #ffe91f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Inline action: white semibold with an underline in the place's sign colour.",
+      "html": "<a class=\"ds-textlink\" href=\"#\" style=\"--sign:#ff4f9a\">Find it in the arcade</a>",
+      "css": ".ds-textlink { display: inline-flex; align-items: center; min-height: 44px; font-family: \"IBM Plex Sans Variable\", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: #ffffff; text-decoration: underline 2px var(--sign, #46e6e1); text-underline-offset: 6px; } .ds-textlink:focus-visible { outline: 3px solid #ffe91f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Night-card bar; each link led by its place's sign square, current one underlined in that colour.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" style=\"--sign:#46e6e1\"><i></i>Home</a><a href=\"#\" style=\"--sign:#be6eff\"><i></i>About</a><a href=\"#\" aria-current=\"true\" style=\"--sign:#ff4f9a\"><i></i>Projects</a><a href=\"#\" style=\"--sign:#7cf05a\"><i></i>Tools</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 16px; background: #171433; border-bottom: 2px solid #35354c; } .ds-nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-family: \"Jersey 10\", sans-serif; font-size: 22px; line-height: 1; color: #b3b6c9; text-decoration: none; } .ds-nav a i { width: 10px; height: 10px; background: var(--sign); } .ds-nav a:hover, .ds-nav a[aria-current] { color: #ffffff; } .ds-nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--sign); } .ds-nav a:focus-visible { outline: 3px solid #ffe91f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ruled Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A line on the back of a postcard: no box, a concrete underline that takes the sign colour on focus.",
+      "html": "<label class=\"ds-field-wrap\" style=\"--sign:#ff463c\"><span>Email</span><input class=\"ds-field\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field-wrap { display: grid; gap: 6px; } .ds-field-wrap span { font-family: \"Jersey 10\", sans-serif; font-size: 20px; color: #8c8fa8; } .ds-field { padding: 10px 0; font-family: \"IBM Plex Sans Variable\", system-ui, sans-serif; font-size: 16px; color: #ffffff; background: transparent; border: 0; border-bottom: 2px solid #35354c; border-radius: 0; outline: none; transition: border-color 150ms; } .ds-field:focus { border-bottom-color: var(--sign, #46e6e1); }"
+    },
+    {
+      "name": "Postmark",
+      "kind": "chip",
+      "refersTo": "postmark",
+      "description": "A place's name or a date in a sign-coloured box; beside chapter titles and under the stamp.",
+      "html": "<p class=\"ds-postmark\" style=\"--sign:#ff4f9a\">Arcade</p>",
+      "css": ".ds-postmark { display: inline-block; margin: 0; padding: 6px 10px; font-family: \"Jersey 10\", sans-serif; font-size: 20px; line-height: 1; white-space: nowrap; color: var(--sign); background: #0d0b1a; border: 2px solid currentColor; }"
+    },
+    {
+      "name": "Postcard Back",
+      "kind": "card",
+      "refersTo": "postcard-back",
+      "description": "The letter on night card, the address column past a 2px concrete rule, with stamp and postmark.",
+      "html": "<div class=\"ds-card\" style=\"--sign:#46e6e1\"><div class=\"ds-letter\"><h2>Hi, I'm Russell</h2><p>A short letter in the reading face, concrete grey on night.</p></div><div class=\"ds-address\"><div class=\"ds-stamp\"></div><p class=\"ds-pm\">Manila</p></div></div>",
+      "css": ".ds-card { display: grid; grid-template-columns: 1fr 160px; background: #171433; color: #b3b6c9; font-family: \"IBM Plex Sans Variable\", system-ui, sans-serif; } .ds-letter { padding: 32px; } .ds-letter h2 { margin: 0 0 16px; font-family: \"Jersey 10\", sans-serif; font-size: 32px; font-weight: 400; line-height: 1; text-transform: uppercase; color: #ffffff; } .ds-letter p { margin: 0; font-size: 17px; line-height: 1.7; } .ds-address { display: grid; gap: 12px; align-content: start; justify-items: end; padding: 32px 20px; border-left: 2px solid #35354c; } .ds-stamp { width: 64px; height: 80px; background: var(--sign); outline: 4px dotted #171433; outline-offset: -2px; } .ds-pm { margin: 0; padding: 4px 8px; font-family: \"Jersey 10\", sans-serif; font-size: 20px; line-height: 1; color: var(--sign); border: 2px solid currentColor; }"
+    },
+    {
+      "name": "Steel Plate",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Street signage shared with the game HUD: steel fill, lit top edge, sodium label.",
+      "html": "<div class=\"ds-plate\">RUSSM</div>",
+      "css": ".ds-plate { display: inline-flex; padding: 8px 12px; font-family: \"Jersey 10\", sans-serif; font-size: 32px; line-height: 1; text-transform: uppercase; color: #ffcd78; background: #1a1926; border: 2px solid #4b4c64; border-top-color: #686a84; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night-Edition Postcard",
+    "overview": "The site is a street in a made-up Manila at night, drawn in pixel art, and the web layer is the postcard sent from it. The street itself (hub sky, skyline, six shopfronts) is the front; everything below is the back: a letter on a night card, ruled lines, a stamp and a postmark. All colour comes from the game's own palette (`art/palette.gpl`): ink and night for the grounds, the concrete greys for text and rules, and each place's neon sign colour for that place's markers. The art carries the atmosphere so the reading surface can stay calm.\n\nDensity is that of a letter, not a landing page: one reading column per chapter (capped near 64ch), generous vertical gaps (56 to 96px), and flat colour planes separated by 2px concrete rules. Every chapter opens on a strip of its own shopfront standing on the night skyline, its title on a plate of the ground colour, and the place's in-game name as a postmark. Motion is stepped, never eased into glow: things wipe in with `steps()` clips, buttons press down a whole lip, a sign lights on hover by swapping to its lit frame.\n\nThe world rejects the retro-landing-page kit: full-width colour sheets, numbered eyebrows, offset-shadow cards, fake window chrome, and neon simulated with glows. The neon here is pixels in the art, not CSS effects on the text.",
+    "keyCharacteristics": [
+      "Pixel art from the game owns the frame, at whole-number scales only (2x, 3x).",
+      "Flat ink and night planes, 2px concrete rules, square corners.",
+      "Six sign colours, one per place, used as markers and never as running text.",
+      "Pixel faces for titles and labels; IBM Plex Sans for anything read at length.",
+      "Stepped motion: wipes, presses and frame swaps; nothing glows or blurs."
+    ],
+    "rules": [
+      { "name": "The Own Your Sign Rule", "body": "Each place owns exactly one sign colour, the same in the game and on the page. A chapter, its nav entry, its stamp and its markers all take that place's colour and no other place's.", "section": "colors" },
+      { "name": "The Markers Not Prose Rule", "body": "Sign colours are for markers, rules, stamps and short labels. Running body text is always concrete reading or white on ink or night; a paragraph is never set in a sign colour.", "section": "colors" },
+      { "name": "The Press Me Rule", "body": "Yellow (`press-yellow`) is reserved for what the visitor presses and for focus. A place's own yellow (`sign-trophy-shop`) marks the Trophy Shop and never stands in for an action.", "section": "colors" },
+      { "name": "The One Weight Rule", "body": "The pixel faces have one weight; bold is never synthesized (`font-synthesis-weight: none`). Emphasis in a pixel face comes from colour or size, never weight.", "section": "typography" },
+      { "name": "The Plain Heading Rule", "body": "Headings carry no eyebrow label above them, no section number, and no trailing full stop.", "section": "typography" },
+      { "name": "The Only Things You Press Rule", "body": "A hard shadow appears only as a straight 4px lip directly under something you press. Never offset sideways, never under a card, panel or image.", "section": "elevation" },
+      { "name": "The No Glow Rule", "body": "Neon lives in the art's pixels. No CSS glow, blur, `drop-shadow` halo or text shadow on the reading surface.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** give every place region `data-sign=\"<place>\"` and draw its markers from `--sign`: home #46e6e1, school #be6eff, arcade #ff4f9a, store #7cf05a, trophy-shop #ffe24d, post-office #ff463c.",
+      "**Do** set running text in concrete reading (#b3b6c9) or white on ink (#0d0b1a) or night (#171433), at 16 to 19px IBM Plex Sans with line-height 1.6 to 1.7.",
+      "**Do** make \"press me\" press yellow (#ffe91f) with ink text and a straight 4px black lip.",
+      "**Do** show pixel art at whole-number scales only (2x, 3x), `image-rendering: pixelated`, and let a wide street scroll inside its frame rather than scaling it to fit.",
+      "**Do** animate in steps: clip wipes with `steps(6)`, button presses with `steps(2)`, frame swaps with `steps(1)`; honour reduced motion by removing them.",
+      "**Do** keep title-face sizes to 16, 24, 32, 48 and 64px, ready for the sign lettering."
+    ],
+    "donts": [
+      "**Don't** set body text or paragraphs in a sign colour.",
+      "**Don't** use glows, blurs, drop-shadow halos or text shadows on the reading surface.",
+      "**Don't** put a hard shadow under anything you don't press, or offset one sideways.",
+      "**Don't** put an eyebrow label above a heading, number sections, or end a heading with a full stop.",
+      "**Don't** scale pixel art by fractional amounts or smooth it.",
+      "**Don't** round corners.",
+      "**Don't** reach for full-width colour sheets, fake window chrome or offset-shadow cards."
+    ]
+  }
+}

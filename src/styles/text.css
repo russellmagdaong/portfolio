@@ -308,6 +308,36 @@ html.js .tsite [data-reveal].is-in.is-here {
   animation: none;
 }
 
+/* The jeepney is a button over its slice: pointed at or focused, it gets the game's yellow pixel
+   outline (a 1-art-px drop shadow each way, the colour of HIGHLIGHT in src/game/layers.ts). Clicked,
+   he rides it to the chooser (src/game/frontride.ts); on a trip (data-riding) it is unlit. */
+.t-front-jeep {
+  position: absolute;
+  left: calc(var(--x) * var(--s) * 1px);
+  top: calc(var(--y) * var(--s) * 1px);
+  width: calc(var(--w) * var(--s) * 1px);
+  height: calc(var(--h) * var(--s) * 1px);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.t-front[data-riding] .t-front-jeep {
+  pointer-events: none;
+}
+
+.t-front:not([data-riding]) .t-front-jeep:focus-visible {
+  outline: 3px solid #ffe91f;
+  outline-offset: 3px;
+}
+
+.t-front:not([data-riding]) .t-front-stage:has(.t-front-jeep:is(:hover, :focus-visible)) [data-layer="jeepney"] {
+  --o: calc(var(--s) * 1px);
+  filter: drop-shadow(var(--o) 0 0 #ffe91f) drop-shadow(calc(var(--o) * -1) 0 0 #ffe91f) drop-shadow(0 var(--o) 0 #ffe91f)
+    drop-shadow(0 calc(var(--o) * -1) 0 #ffe91f);
+}
+
 /* The way on: a plate at the foot of the postcard, over the canal, with the game's arrow bobbing
    under the word (its frames at 3x, whole pixels). A link to the letter, so it also works without
    JavaScript; the page's own smooth scroll (data-goto) takes it there. */
@@ -2100,78 +2130,124 @@ html[data-side="folded"] .t-side-fold-closed {
   text-align: center;
 }
 
-/* ---------- School: the chalkboard ----------
- * Dark green slate in a wood frame, a chalk ledge under it. The list is chalked down its left; the
- * shown one in yellow chalk, underlined in dashes. Headings in chalk-white pixel face, prose in Plex. */
+/* ---------- School: a TV set ----------
+ * (Russell, 2026-12-04: a TV screen rather than a blackboard.) A wood-veneer console set: the
+ * screen is dark glass with scan lines in a black bezel, its list the channels (CH 1, CH 2...), the
+ * one showing in yellow; the control strip down its right side has the channel and volume knobs,
+ * the power light and the speaker grille. Changing channel, the picture rolls open from its middle.
+ * Headings in the pixel face, prose in Plex. */
 
-.t-panel[data-material="chalk"] {
-  padding: 8px 8px 0;
+.t-panel[data-material="tv"] {
+  padding: 10px 64px 16px 12px;
   color: #c5cfdb;
-  background: #6e482c;
+  background: repeating-linear-gradient(#6e482c 0 10px, #64412a 10px 12px, #6e482c 12px 26px, #5e3c24 26px 28px);
   clip-path: var(--step-2);
-  box-shadow: inset 4px 4px 0 #99683e, inset -4px 0 0 #4a2e1f;
+  box-shadow: inset 4px 4px 0 #99683e, inset -4px -4px 0 #4a2e1f;
 }
 
-.t-panel[data-material="chalk"] .t-sign {
-  margin-bottom: 8px;
+.t-panel[data-material="tv"] .t-sign {
+  margin-bottom: 10px;
 }
 
-.t-panel[data-material="chalk"] .t-panel-body {
-  padding: 8px 0;
-  background: #1c3a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect x='6' y='10' width='6' height='2' fill='%232c583a'/%3E%3Crect x='30' y='34' width='4' height='2' fill='%232c583a'/%3E%3Crect x='36' y='8' width='2' height='2' fill='%232c583a'/%3E%3C/svg%3E");
-  box-shadow: inset 0 0 0 2px #10241e, inset 0 4px 0 #10241e;
-}
-
-/* The ledge: wood, lit on top, with a stick of chalk and the eraser on it. */
-.t-panel[data-material="chalk"]::after {
+/* The control strip: brushed silver, two knobs (channel, volume), the power light, the grille. */
+.t-panel[data-material="tv"]::after {
   content: "";
-  flex: none;
-  height: 14px;
-  margin: 0 -8px;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  bottom: 16px;
+  width: 42px;
   background:
-    linear-gradient(#ffffff, #ffffff) no-repeat calc(100% - 64px) 0 / 20px 4px,
-    linear-gradient(#3a3545, #3a3545) no-repeat 48px 0 / 36px 6px,
-    linear-gradient(#99683e 0 6px, #6e482c 6px 10px, #4a2e1f 10px);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='80' shape-rendering='crispEdges'%3E%3Crect x='18' y='10' width='6' height='1' fill='%232a2833'/%3E%3Crect x='15' y='11' width='12' height='1' fill='%232a2833'/%3E%3Crect x='14' y='12' width='14' height='1' fill='%232a2833'/%3E%3Crect x='13' y='13' width='16' height='1' fill='%232a2833'/%3E%3Crect x='13' y='14' width='16' height='1' fill='%232a2833'/%3E%3Crect x='12' y='15' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='16' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='17' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='18' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='19' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='20' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='21' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='22' width='18' height='1' fill='%232a2833'/%3E%3Crect x='13' y='23' width='16' height='1' fill='%232a2833'/%3E%3Crect x='13' y='24' width='16' height='1' fill='%232a2833'/%3E%3Crect x='14' y='25' width='14' height='1' fill='%232a2833'/%3E%3Crect x='15' y='26' width='12' height='1' fill='%232a2833'/%3E%3Crect x='18' y='27' width='6' height='1' fill='%232a2833'/%3E%3Crect x='15' y='13' width='12' height='12' fill='%233a3545'/%3E%3Crect x='20' y='12' width='2' height='7' fill='%23ffe24d'/%3E%3Crect x='18' y='40' width='6' height='1' fill='%232a2833'/%3E%3Crect x='15' y='41' width='12' height='1' fill='%232a2833'/%3E%3Crect x='14' y='42' width='14' height='1' fill='%232a2833'/%3E%3Crect x='13' y='43' width='16' height='1' fill='%232a2833'/%3E%3Crect x='13' y='44' width='16' height='1' fill='%232a2833'/%3E%3Crect x='12' y='45' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='46' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='47' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='48' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='49' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='50' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='51' width='18' height='1' fill='%232a2833'/%3E%3Crect x='12' y='52' width='18' height='1' fill='%232a2833'/%3E%3Crect x='13' y='53' width='16' height='1' fill='%232a2833'/%3E%3Crect x='13' y='54' width='16' height='1' fill='%232a2833'/%3E%3Crect x='14' y='55' width='14' height='1' fill='%232a2833'/%3E%3Crect x='15' y='56' width='12' height='1' fill='%232a2833'/%3E%3Crect x='18' y='57' width='6' height='1' fill='%232a2833'/%3E%3Crect x='15' y='43' width='12' height='12' fill='%233a3545'/%3E%3Crect x='24' y='47' width='4' height='2' fill='%23e8e9ef'/%3E%3Crect x='17' y='70' width='8' height='4' fill='%23ff4d6d'/%3E%3C/svg%3E") no-repeat 0 0 / 42px 80px,
+    repeating-linear-gradient(#5b5e6b 0 2px, transparent 2px 6px) no-repeat 8px 90px / 26px calc(100% - 102px),
+    #a7acb9;
+  clip-path: var(--step-2);
+  box-shadow: inset 2px 2px 0 #d7dae3, inset -2px -2px 0 #6f7381;
 }
 
-.t-panel[data-material="chalk"] .t-items {
-  padding: 6px 0;
-  border-right: 2px dashed #2c583a;
+/* The screen: dark glass with scan lines, in a black bezel, its corners stepped. */
+.t-panel[data-material="tv"] .t-panel-body {
+  padding: 12px 4px;
+  background: repeating-linear-gradient(#121726 0 2px, #0e1220 2px 4px);
+  clip-path: var(--step-4);
+  box-shadow: inset 0 0 0 6px #1c1a23, inset 0 0 0 8px #2a2833;
 }
 
-.t-panel[data-material="chalk"] .t-item {
-  color: #b3b6c9;
+.t-panel[data-material="tv"] .t-items {
+  padding: 6px 0 6px 6px;
+  counter-reset: channel;
+  border-right: 2px solid #232b3d;
 }
 
-.t-panel[data-material="chalk"] .t-item-name {
+.t-panel[data-material="tv"] .t-items li {
+  counter-increment: channel;
+}
+
+.t-panel[data-material="tv"] .t-item {
+  color: #8f98ad;
+}
+
+.t-panel[data-material="tv"] .t-item-name {
   justify-self: start;
   font-size: 24px;
-  padding-bottom: 4px;
 }
 
-.t-panel[data-material="chalk"] .t-item[aria-pressed="true"] {
+/* Each item is a channel: its number before its name, as the set shows it. */
+.t-panel[data-material="tv"] .t-item-name::before {
+  content: "CH" counter(channel) "\00A0";
+  color: #5b6680;
+}
+
+.t-panel[data-material="tv"] .t-item[aria-pressed="true"] {
   color: #ffe24d;
 }
 
-.t-panel[data-material="chalk"] .t-item[aria-pressed="true"] .t-item-name {
-  background: repeating-linear-gradient(90deg, #ffe24d 0 6px, transparent 6px 10px) left bottom / 100% 2px no-repeat;
+.t-panel[data-material="tv"] .t-item[aria-pressed="true"] .t-item-name::before {
+  color: inherit;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .t-panel[data-material="chalk"] .t-item:hover {
+  .t-panel[data-material="tv"] .t-item:hover {
     color: #ffffff;
   }
 }
 
-.t-panel[data-material="chalk"] .t-detail {
+.t-panel[data-material="tv"] .t-detail {
   padding: 8px 22px 12px;
 }
 
-.t-panel[data-material="chalk"] .t-prose p {
+/* Tuned in: the picture rolls open from a line across its middle. */
+.t-panel[data-material="tv"][data-live] .t-detail:not([hidden]) {
+  animation: t-tv-tune 200ms steps(5, end) both;
+}
+
+@keyframes t-tv-tune {
+  from {
+    clip-path: inset(50% 0 50% 0);
+    filter: brightness(2.2);
+  }
+  to {
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-panel[data-material="tv"][data-live] .t-detail:not([hidden]) {
+    animation: none;
+  }
+}
+
+.t-panel[data-material="tv"] .t-prose p {
   margin: 0 0 0.8em;
   font-size: 16px;
   line-height: 1.65;
   color: #c5cfdb;
+}
+
+.t-panel[data-material="tv"] .t-facts > div {
+  border-bottom-color: #232b3d;
+  border-bottom-style: solid;
 }
 
 .t-facts {
@@ -2215,7 +2291,7 @@ html[data-side="folded"] .t-side-fold-closed {
   color: #ffffff;
 }
 
-.t-panel[data-material="chalk"] .t-textlink {
+.t-panel[data-material="tv"] .t-textlink {
   font-family: var(--font-pixel);
   font-size: 22px;
   color: #ffe24d;

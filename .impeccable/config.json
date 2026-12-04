@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "russm sign",
+        "createdAt": "2026-11-17T16:29:56.676Z",
+        "reason": "Claude: the sign lettering font built from art/font.aseprite, pending Russell's approval; DESIGN.md records it as pending, not shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-11-17T16:29:57.091Z",
+        "reason": "Claude: system monospace stack for code samples in project write-ups on the text page (spec removes IBM Plex Mono there; mono for code is legitimate)"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/CertificateDialog.astro"
+        ],
+        "createdAt": "2026-11-18T00:29:23.466Z",
+        "reason": "Claude: the large view's img gets its src from the script before it is ever shown (it sits in a hidden view); same as the pre-existing dialog"
+      }
+    ]
+  }
+}

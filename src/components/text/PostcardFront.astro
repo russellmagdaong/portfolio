@@ -179,6 +179,17 @@ const ride =
         }
         {russell && <span class="t-front-russell" style={russell} data-front-russell data-anim={pIdle.frames > 1 ? "" : undefined} data-at={at} aria-hidden="true" />}
         {over.map((l) => <div class="t-layer" style={l.style} data-anim={l.anim ? "" : undefined} data-layer={l.name} aria-hidden="true" />)}
+        {
+          jeepSlice && (
+            <button
+              type="button"
+              class="t-front-jeep"
+              style={`--x: ${jeepSlice.x}; --y: ${jeepSlice.y}; --w: ${jeepSlice.width}; --h: ${jeepSlice.height}`}
+              data-front-jeep
+              aria-label="Ride the jeepney: change UI"
+            />
+          )
+        }
         </div>
       </div>
     </div>

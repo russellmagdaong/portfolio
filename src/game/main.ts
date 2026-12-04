@@ -10,7 +10,7 @@
 import { Panels } from './panels';
 import { arriveAt, forgetPlayedOnReload, hasPlayed, markPlayed, putAt, sendByJeepney } from './spot';
 import { initTextSite } from './textsite';
-import { playFrontRide } from './frontride';
+import { playFrontLeave, playFrontRide } from './frontride';
 import { MAP_PATH, places } from './places';
 import type { Ui } from './layers';
 import type { GameConfig } from './types';
@@ -100,6 +100,8 @@ const openChooser = () => {
 };
 document.querySelectorAll<HTMLButtonElement>('[data-change-ui]').forEach((button) => button.addEventListener('click', openChooser));
 document.addEventListener('change-ui', openChooser);
+// The postcard's jeepney (text page): he gets on and it drives off, then the chooser, as in the game.
+document.querySelector<HTMLButtonElement>('[data-front-jeep]')?.addEventListener('click', () => playFrontLeave(openChooser));
 
 if (root.classList.contains('choosing')) {
   import('./landing')

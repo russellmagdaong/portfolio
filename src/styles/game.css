@@ -421,6 +421,18 @@ html.game .stage {
   cursor: default;
 }
 
+/* Painted text has no board edge to sit against: centre it on its patch of wall, so the space
+   left over is shared evenly above and below at every size. "safe" puts it back at the top if it
+   ever overflows, so the fitting in src/game/world.ts still sees the overflow. */
+.show.in-world[data-look='wall'][data-fit] {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  /* The corkboard's slice runs 10 art pixels past the wall, behind the counter: keep the text on
+     the wall itself, with the same 3 art pixels of wall above and below it. */
+  padding-bottom: calc(var(--px) * 13);
+}
+
 .show.in-world[data-look='wall'] .show-heading {
   color: #ffcd78;
 }
