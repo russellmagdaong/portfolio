@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # art working files that still contain third-party template pixels (never commit)
 art/_work/
+
+# Brainstorming mockups
+.superpowers/
