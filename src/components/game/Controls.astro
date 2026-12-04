@@ -31,21 +31,21 @@ const rows = [
 {
   compact ? (
     <ul class="cork-list" data-input="touch">
-      <li><b>Tap</b> the floor to run there</li>
-      <li><b>Hold</b> and <b>drag</b> to steer</li>
-      <li><b>Tap</b> a thing to go and use it</li>
-      <li>The <b>door</b>: out to the street</li>
-      <li><b>Back to street</b>: warp out</li>
+      <li><b>Stick</b> run · push up/down at stairs</li>
+      <li><b>A</b> jump</li>
+      <li><b>B</b> use · go in · zoom in</li>
+      <li><b>Go to</b> walk to a thing</li>
+      <li><b>Street</b> warp out</li>
     </ul>
   ) : (
     <div class="controls">
-      {/* A phone has no keys: what a finger does comes first there (src/styles/game.css, data-input). */}
+      {/* A touch screen plays with the keypad (src/components/game/Pad.astro): what it does comes first there (src/styles/game.css, data-input). */}
       <ul class="controls-more controls-touch" data-input="touch">
-        <li><strong>Tap the floor</strong> and he runs there, around anything in the way. <strong>Hold and drag</strong> to steer.</li>
-        <li><strong>Tap a cabinet</strong> and he goes to it and opens it. Tap a board or a prop and he walks over to read it.</li>
-        <li>At the <strong>door</strong>, an <strong>Exit</strong> button shows over him: tap it to go back out. Anywhere else, <strong>Back to street</strong> (bottom left) warps straight out.</li>
-        <li>On the <strong>street</strong>, tap a place to go in. <strong>Home</strong> (bottom left) warps you back to your room. Tap the <strong>jeepney</strong> to switch to the text version.</li>
-        <li>Turn the phone on its side for a wider view of each room.</li>
+        <li><strong>Stick</strong>: drag to run; a short push walks. Push up or down to step to the back or front of a room, or onto the stairs on the street.</li>
+        <li><strong>A</strong> jumps. <strong>B</strong> uses what you are next to: a cabinet, the mirror, the door, the jeepney. At a board, <strong>B</strong> zooms in so you can read it; <strong>B</strong> again zooms out.</li>
+        <li><strong>Go to</strong> (the grid, or <strong>GO TO</strong> with the phone on its side) walks you to a thing in the room.</li>
+        <li><strong>STREET</strong> warps you out of a room; on the street, <strong>HOME</strong> warps you back to your room. <strong>Change UI</strong> switches to the text version.</li>
+        <li>Tapping the room still works too.</li>
       </ul>
       <ul class="controls-keys" data-input="keys">
         {rows.map((row) => (

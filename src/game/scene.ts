@@ -728,8 +728,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       const show = atExit() && !leaving && !warping;
       if (ui.exit.hidden === show) ui.exit.hidden = !show;
       if (show) {
-        const key = !showPrompt && !ui.touch();
-        const html = key ? '<kbd>E</kbd> Exit to the street' : 'Exit to the street';
+        const key = showPrompt ? '' : padLayout() ? '<kbd class="pad-cap">B</kbd> ' : ui.touch() ? '' : '<kbd>E</kbd> ';
+        const html = `${key}Exit to the street`;
         if (ui.exit.innerHTML !== html) ui.exit.innerHTML = html;
         const p = view.toStage(x - cx, y - z - camY - 38);
         placeTag(ui.exit, p.x, p.y - (showPrompt ? ui.prompt.offsetHeight + 8 : 0));
@@ -738,7 +738,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     ui.prompt.hidden = !showPrompt;
     if (near && showPrompt) {
       // Over his head, so it never covers the signs and marquees over the thing itself.
-      const html = ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
+      const html = padLayout() ? `<kbd class="pad-cap">B</kbd> ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
       if (ui.prompt.innerHTML !== html) ui.prompt.innerHTML = html;
       const p = view.toStage(x - cx, y - z - camY - 38);
       placeTag(ui.prompt, p.x, p.y);

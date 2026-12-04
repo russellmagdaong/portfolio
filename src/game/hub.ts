@@ -9,6 +9,7 @@
  * spawn; building:<id> (where art/hub-objects/<id> stands, and what can be clicked);
  * door:<id> with its level; jeep (the jeepney on the road, which rides to the chooser: text or game).
  */
+import { padLayout } from './device';
 import { Animator, WARP_SPEED, warpInOrder, warpShadow, warpTo, warpedTo } from './sprite';
 import { View, gameOn, loadImage, reducedMotion } from './view';
 import { KEYS, bindKeys, isDown, onPress } from './input';
@@ -627,7 +628,8 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
       placeTag(ui.label, p.x, p.y);
     }
     if (shown) {
-      const key = ui.touch() ? 'Tap to go in' : shown === here && !hovered ? '<kbd>E</kbd> Go in' : 'Click to go in';
+      const at = shown === here && !hovered;
+      const key = padLayout() && at ? '<kbd class="pad-cap">B</kbd> Go in' : ui.touch() ? 'Tap to go in' : at ? '<kbd>E</kbd> Go in' : 'Click to go in';
       const html = `<strong>${shown.place.title}</strong> <span>${shown.place.label}</span> <em>${key}</em>`;
       if (ui.label.innerHTML !== html) ui.label.innerHTML = html;
       const p = view.toStage(shown.ax - cx, shown.slice.y - camY - 2);

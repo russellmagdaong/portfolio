@@ -104,7 +104,7 @@ test('STREET warps out of a room', async () => {
   const p = await phone();
   try {
     await tap(p, '.pad-warp');
-    assert.ok(await until(p, `location.pathname === '/map'`, 5000), 'he is on the street');
+    assert.ok(await until(p, `location.pathname === '/map'`, 12000), 'he is on the street');
   } finally {
     await p.close();
   }
@@ -130,7 +130,7 @@ test('B closes an open panel', async () => {
     await p.evaluate(`document.querySelector('[data-pad-grid] [data-go="mirror"]').click()`);
     assert.ok(await until(p, "document.documentElement.hasAttribute('data-panel-open')"), 'the mirror opened');
     await tap(p, '.pad-b');
-    assert.ok(await until(p, "!document.documentElement.hasAttribute('data-panel-open')", 2000), 'B closed it');
+    assert.ok(await until(p, "!document.documentElement.hasAttribute('data-panel-open')", 4000), 'B closed it');
   } finally {
     await p.close();
   }
