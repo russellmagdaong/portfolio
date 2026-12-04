@@ -11,7 +11,9 @@ export class View {
   readonly ctx: CanvasRenderingContext2D;
   /** Device pixels per art pixel. */
   scale = 1;
-  /** Extra whole steps of enlargement on top of the fitted scale (the keypad's ZOOM IN). */
+  /** Device pixels per art pixel before any zoom: the scale that fits the window. */
+  baseScale = 1;
+  /** Extra whole steps of enlargement on top of the fitted scale (the keypad's ZOOM IN, 0 to 3). */
   zoomSteps = 0;
   /** CSS pixels per art pixel. */
   cssScale = 1;
@@ -38,6 +40,14 @@ export class View {
     this.resize();
   }
 
+  /** Zooms in by whole steps (0 is the fitted scale), keeping every art pixel a crisp square. */
+  setZoom(steps: number) {
+    const next = Math.max(0, Math.min(3, Math.round(steps)));
+    if (next === this.zoomSteps) return;
+    this.zoomSteps = next;
+    this.resize();
+  }
+
   resize() {
     const box = this.stage.getBoundingClientRect();
     if (box.width === 0 || box.height === 0) return;
@@ -48,7 +58,8 @@ export class View {
     // scene is a square on top of the text and would otherwise be tiny; 180 on a phone with
     // the keypad, where the room is closer so its boards can be read on the wall).
     const minW = padLayout() === 'upright' ? 180 : window.innerWidth < window.innerHeight ? 240 : 320;
-    this.scale = Math.max(1, Math.floor(Math.min(devW / minW, devH / 180))) + this.zoomSteps;
+    this.baseScale = Math.max(1, Math.floor(Math.min(devW / minW, devH / 180)));
+    this.scale = this.baseScale + this.zoomSteps;
     this.cssScale = this.scale / dpr;
     this.width = Math.min(this.world.width, Math.ceil(devW / this.scale));
     this.height = Math.min(this.world.height, Math.ceil(devH / this.scale));

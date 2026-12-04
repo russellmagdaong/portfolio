@@ -291,3 +291,25 @@ html.game[data-pad] .show.in-world .show-heading {
 html.game[data-pad] .show.in-world[data-fit] .show-heading {
   font-size: 1.5em;
 }
+
+/* ZOOM IN / ZOOM OUT over the board he is at (src/game/scene.ts): a yellow plate like A, the same
+   in every room (the rooms dress their own .prompt, html.game[data-scene] .prompt). */
+html.game .stage .prompt.zoom-tag {
+  min-height: 44px;
+  padding: 10px 14px 8px;
+  font-size: 20px;
+  line-height: 1;
+  color: #0d0b1a;
+  background: #ffe24d;
+  border: 3px solid #0d0b1a;
+  box-shadow: 0 4px 0 #b39a1e;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.game .stage .prompt.zoom-tag:active {
+  translate: 0 2px;
+  box-shadow: 0 2px 0 #b39a1e;
+}

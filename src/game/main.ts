@@ -158,6 +158,7 @@ if (config && stage && canvas) {
     label: document.querySelector<HTMLElement>('[data-label]')!,
     exit: document.querySelector<HTMLButtonElement>('[data-exit]'),
     warp: document.querySelector<HTMLButtonElement>('[data-warp]'),
+    zoom: document.querySelector<HTMLButtonElement>('[data-zoom]'),
     panels,
     goButtons: [...document.querySelectorAll<HTMLButtonElement>('[data-go]')],
     touch: () => touch,

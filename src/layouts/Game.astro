@@ -126,6 +126,12 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
                 Exit to the street
               </button>
             )}
+            {/* With the keypad, at a board: bring it up close to read (src/game/scene.ts). */}
+            {config.kind === 'scene' && (
+              <button type="button" class="prompt zoom-tag" data-zoom hidden>
+                ZOOM IN
+              </button>
+            )}
             {config.kind === 'hub' ? (
               <button type="button" class="map-label" data-label hidden tabindex="-1" />
             ) : (

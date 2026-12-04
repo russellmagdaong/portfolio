@@ -15,6 +15,8 @@ export interface Ui {
   exit: HTMLButtonElement | null;
   /** In a scene, the HUD's Back to street button: he warps out to the street from wherever he is. */
   warp: HTMLButtonElement | null;
+  /** In a scene with the keypad: ZOOM IN / ZOOM OUT over the board he is at. */
+  zoom: HTMLButtonElement | null;
   panels: Panels;
   /** Buttons that go to a thing (data-go="<panel id>") or a building (data-go="<place id>"). */
   goButtons: HTMLButtonElement[];

@@ -12,6 +12,7 @@
 import { Animator, WARP_SPEED, warpInOrder, warpShadow, warpTo, warpedTo } from './sprite';
 import { View, gameOn, loadImage, reducedMotion } from './view';
 import { KEYS, bindKeys, isDown, onPress } from './input';
+import { onPadLayout, padLayout } from './device';
 import { type Ui, clamp, contains, drawLayers, loadLayers, outlineOf, outlineOfCell, sliceStarting, slicesNamed } from './layers';
 import { findPath, type Point } from './path';
 import { World } from './world';
@@ -217,6 +218,58 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     sessionStorage.setItem('map-from', cfg.place.id);
   } catch {}
 
+  // --- ZOOM IN, with the keypad: the board he is at, brought up to fill the room (src/game/view.ts) ---
+  /** The board zoomed in on, while zoomed. */
+  let zoomed: Slice | null = null;
+  const boards = sliceStarting(cfg.slices, 'show:');
+  /** The board he is at (with the keypad only): the nearest whose edges are within reach. */
+  const boardHere = (): Slice | null => {
+    if (padLayout() === null) return null;
+    let best: Slice | null = null;
+    let score = Infinity;
+    for (const s of boards) {
+      if (x < s.x - REACH || x > s.x + s.width + REACH || !stepsFor(s)) continue;
+      const d = Math.abs(x - (s.x + s.width / 2));
+      if (d < score) [score, best] = [d, s];
+    }
+    return best;
+  };
+  /** Holds the camera on the board, its middle in the middle of the room. */
+  const holdOn = (s: Slice) => {
+    camX = cfg.width <= view.width ? (cfg.width - view.width) / 2 : clamp(s.x + s.width / 2 - view.width / 2, 0, cfg.width - view.width);
+    camY = cfg.height <= view.height ? 0 : clamp(Math.round(s.y + s.height / 2 - view.height / 2), 0, cfg.height - view.height);
+  };
+  /** How many steps to zoom in on a board: until it fills about nine tenths of the room across
+   *  (or down), up to three; none when it is already as big as fits. */
+  const stepsFor = (s: Slice) => {
+    const dpr = window.devicePixelRatio || 1;
+    const fit = Math.min((ui.stage.clientWidth * dpr * 0.9) / s.width, (ui.stage.clientHeight * dpr * 0.9) / s.height);
+    return Math.max(0, Math.min(3, Math.floor(fit) - view.baseScale));
+  };
+  const zoomIn = (s: Slice) => {
+    const steps = stepsFor(s);
+    if (!steps) return;
+    view.setZoom(steps);
+    zoomed = s;
+    holdOn(s);
+  };
+  /** Puts the room back as it was (the camera eases back to him). */
+  function zoomOut() {
+    if (!zoomed) return;
+    zoomed = null;
+    view.setZoom(0);
+  }
+  const toggleZoom = () => {
+    if (zoomed) return zoomOut();
+    const s = boardHere();
+    if (s) zoomIn(s);
+  };
+  ui.zoom?.addEventListener('click', () => {
+    ui.stage.focus({ preventScroll: true });
+    toggleZoom();
+  });
+  onPadLayout(zoomOut);
+
   /** The spot on the floor in front of something on the wall. */
   const frontOf = (s: Slice): Point => ({
     x: clamp(s.x + s.width / 2, bounds.x0, bounds.x1),
@@ -227,6 +280,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     platforms.filter((p) => p.height > z + 1).map((p) => ({ x0: p.x0, x1: p.x1, y0: p.back, y1: p.front }));
 
   const go = (goal: Point, extra: Partial<Target> = {}) => {
+    zoomOut();
     const clamped = { x: clamp(goal.x, bounds.x0, bounds.x1), y: clamp(goal.y, bounds.y0, bounds.y1) };
     target = { path: findPath({ x, y }, clamped, blockers(), bounds), marked: true, ...extra };
   };
@@ -247,6 +301,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   /** Back to street, from anywhere in the room: he warps out (once he lands), and the street shows him arriving. */
   const warpOut = () => {
     if (leaving || warping) return;
+    zoomOut();
     target = null;
     jumpQueued = false;
     if (ui.panels.current) ui.panels.close();
@@ -334,8 +389,11 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     if (!gameOn() || warping) return;
     // The keypad's B with a panel open shuts it (the keyboard's E never reaches here then).
     if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
+    // Any move puts the room back from a zoom.
+    if (zoomed && [...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down].includes(code)) zoomOut();
     if (KEYS.jump.includes(code)) jumpQueued = true;
     else if (KEYS.use.includes(code) && near) use(near);
+    else if (KEYS.use.includes(code) && (zoomed || boardHere())) toggleZoom();
     else if (KEYS.use.includes(code) && atExit()) exitNow();
     else if (KEYS.back.includes(code)) {
       if (ui.panels.current) ui.panels.close();
@@ -558,6 +616,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     camX += (want - camX) * (1 - Math.exp(-dt * 4));
     camX = cfg.width <= view.width ? (cfg.width - view.width) / 2 : clamp(camX, 0, cfg.width - view.width);
     camY = cfg.height <= view.height ? 0 : clamp(Math.round(SAFE_MIDDLE - view.height / 2), 0, cfg.height - view.height);
+    if (zoomed) holdOn(zoomed);
   };
 
   /** A pixel ellipse on the floor under him, smaller and fainter the higher he is. */
@@ -685,6 +744,19 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       placeTag(ui.prompt, p.x, p.y);
     }
 
+    // ZOOM IN over the board he is at (with the keypad), ZOOM OUT while zoomed.
+    if (ui.zoom) {
+      const board = zoomed ?? (!warping && !leaving && !ui.panels.current ? boardHere() : null);
+      if (ui.zoom.hidden === !!board) ui.zoom.hidden = !board;
+      if (board) {
+        const text = zoomed ? 'ZOOM OUT' : 'ZOOM IN';
+        if (ui.zoom.textContent !== text) ui.zoom.textContent = text;
+        // Over the board's top edge; while zoomed the board fills the room, so at the top of it.
+        const p = view.toStage(board.x + board.width / 2 - cx, board.y - camY - 3);
+        placeTag(ui.zoom, p.x, zoomed ? Math.max(p.y, ui.zoom.offsetHeight + 6) : p.y);
+      }
+    }
+
     // The card over that prop, or the window over the thing the mouse points at (not while a panel is open).
     const peek = ui.panels.current ? null : hoverThing?.peek;
     const card = peek && hoverThing ? { slice: hoverThing.slice, html: peek.innerHTML } : prop?.tip ? { slice: prop.slice, html: prop.tip.innerHTML } : null;
@@ -703,7 +775,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
 
   // For checking the game from the browser's console.
   (window as unknown as { gameState: () => object }).gameState = () => ({
-    x: Math.round(x), y: Math.round(y), z: Math.round(z), target, near: near?.id ?? null, view: [view.width, view.height], camX: Math.round(camX), camY: Math.round(camY),
+    x: Math.round(x), y: Math.round(y), z: Math.round(z), target, near: near?.id ?? null, view: [view.width, view.height], zoom: view.zoomSteps, camX: Math.round(camX), camY: Math.round(camY),
   });
   // In development only: stand him somewhere (feet x, y, and height z above the floor), to check
   // which side of the furniture he is drawn on.
