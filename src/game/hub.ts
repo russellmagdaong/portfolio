@@ -286,8 +286,10 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
   };
 
   // --- Keys: run, Shift walks, W/S take a stairway at its end, E goes in, Esc goes home ---
-  onPress((code) => {
+  onPress((code, event) => {
     if (!gameOn() || leaving || ride || arriving || departing) return;
+    // The keypad's B with a panel open shuts it.
+    if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     if (KEYS.use.includes(code)) {
       const d = doorHere();
       if (d) go(d);

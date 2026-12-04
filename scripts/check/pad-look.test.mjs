@@ -101,7 +101,7 @@ test('upright: an open panel sits over the room, not over the deck', async () =>
   const p = await openPage('/', { mode: 'game', width: 390, height: 844, touch: true });
   try {
     await p.evaluate(`document.querySelector('[data-pad-grid] [data-go="mirror"]').click()`);
-    for (let i = 0; i < 60 && !(await p.evaluate(`!!document.documentElement.dataset.panelOpen`)); i++) await new Promise((r) => setTimeout(r, 100));
+    for (let i = 0; i < 60 && !(await p.evaluate(`document.documentElement.hasAttribute('data-panel-open')`)); i++) await new Promise((r) => setTimeout(r, 100));
     const panel = await p.evaluate(box('.gpanel[data-open]'));
     const pad = await p.evaluate(box('[data-pad-root]'));
     assert.ok(panel, 'the mirror opened');

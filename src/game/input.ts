@@ -60,9 +60,12 @@ export const releaseAll = () => held.clear();
 /** Whether a popup over the game (a certificate up close) has the keys instead. */
 const popupOpen = () => !!document.querySelector('dialog[open]');
 
+/** Whether someone is typing (the letter form): the keypad leaves the game alone then. */
+const typing = () => !!document.activeElement?.matches('input, textarea, select, [contenteditable]');
+
 /** A key held down on the keypad: the same as on the keyboard, for the game. */
 export function pressKey(code: string) {
-  if (popupOpen() || held.has(code)) return;
+  if (popupOpen() || typing() || held.has(code)) return;
   listeners.forEach((l) => l(code, { pad: true }));
   held.add(code);
 }

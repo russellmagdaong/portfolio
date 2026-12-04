@@ -330,8 +330,10 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   registerSpot(() => ({ place: cfg.place.id, id: spotHere() }), standAt);
 
   // --- Keys ---
-  onPress((code) => {
+  onPress((code, event) => {
     if (!gameOn() || warping) return;
+    // The keypad's B with a panel open shuts it (the keyboard's E never reaches here then).
+    if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     if (KEYS.jump.includes(code)) jumpQueued = true;
     else if (KEYS.use.includes(code) && near) use(near);
     else if (KEYS.use.includes(code) && atExit()) exitNow();

@@ -112,6 +112,8 @@ export async function openPage(path, opts = {}) {
       await evaluate(`localStorage.setItem('mode', ${JSON.stringify(mode)}); sessionStorage.setItem('mode-chosen', '1'); 1`);
     }
     await navigate(url);
+    // Astro's dev toolbar is not part of the site, and on a phone it sits over the keypad.
+    await evaluate(`document.querySelector('astro-dev-toolbar')?.style.setProperty('display', 'none'); 1`);
     // Let fonts, pictures and the page's own scripts settle.
     await evaluate('document.fonts.ready.then(() => 1)');
     await wait(600);
@@ -130,6 +132,13 @@ export async function openPage(path, opts = {}) {
       await send('Input.dispatchKeyEvent', { type: 'keyDown', ...base });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
       await wait(150);
+    },
+    /**
+     * A touch on the screen, as a finger makes it: type is 'touchStart', 'touchMove', 'touchEnd'
+     * or 'touchCancel', points every finger still down ({ x, y, id }; none for the last touchEnd).
+     */
+    async touch(type, points = []) {
+      await send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: p.x, y: p.y, id: p.id ?? 0, radiusX: 4, radiusY: 4, force: 1 })) });
     },
     /**
      * full: the whole page from the top. Or pass { from, to } (page y) for one band of it: a page

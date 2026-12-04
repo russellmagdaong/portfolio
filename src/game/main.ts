@@ -10,6 +10,7 @@
 // Marks <html> with the keypad layout (data-pad) before anything reads it.
 import './device';
 import { Panels } from './panels';
+import { bindPad } from './pad';
 import { arriveAt, forgetPlayedOnReload, hasPlayed, markPlayed, putAt, sendByJeepney } from './spot';
 import { initTextSite } from './textsite';
 import { playFrontLeave, playFrontRide } from './frontride';
@@ -165,6 +166,7 @@ if (config && stage && canvas) {
   run
     .then(() => {
       root.dataset.engine = 'ready';
+      bindPad();
       if (root.classList.contains('game') && !root.classList.contains('choosing') && !panels.current) stage.focus({ preventScroll: true });
     })
     .catch((error) => {
