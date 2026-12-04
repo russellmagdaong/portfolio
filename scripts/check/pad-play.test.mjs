@@ -116,7 +116,7 @@ test('GO TO opens the grid sideways and a pick closes it', async () => {
     await tap(p, '[data-pad-goto]');
     assert.equal(await p.evaluate(`document.querySelector('[data-pad-grid]').getClientRects().length > 0`), true, 'the grid opened');
     assert.equal(await p.evaluate(`document.querySelector('[data-pad-goto]').getAttribute('aria-expanded')`), 'true');
-    await tap(p, '[data-pad-grid] .pad-go-btn');
+    await tap(p, '[data-pad-grid] [data-go="pc"]');
     assert.equal(await p.evaluate(`document.querySelector('[data-pad-grid]').getClientRects().length > 0`), false, 'the grid closed');
     assert.ok((await state(p)).target, 'he is on his way');
   } finally {
