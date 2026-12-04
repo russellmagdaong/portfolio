@@ -13,10 +13,12 @@ import '../styles/global.css';
 import '../styles/game.css';
 import '../styles/landing.css';
 import '../styles/text.css';
+import '../styles/pad.css';
 import Icon from '../components/Icon.astro';
 import Wordmark from '../components/Wordmark.astro';
 import Panel from '../components/game/Panel.astro';
 import Controls from '../components/game/Controls.astro';
+import Pad, { type PadItem } from '../components/game/Pad.astro';
 import Landing from '../components/Landing.astro';
 import TextSite from '../components/text/TextSite.astro';
 import { hubConfig } from '../game/config';
@@ -31,7 +33,7 @@ interface Props {
   /** The game for this page; leave out for a page that is only text (404). */
   config?: GameConfig;
   /** The things here, in the order of the "Here" list: panel ids (or building ids on the map) and their names. */
-  here?: { id: string; label: string }[];
+  here?: PadItem[];
 }
 
 const { title, description = site.description, config, here = [] } = Astro.props;
@@ -222,6 +224,9 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
           }
         </main>
       </div>
+
+      {/* On a touch screen: the keypad (src/components/game/Pad.astro). */}
+      {config && <Pad here={here} kind={config.kind} />}
 
       {/* The text version: the whole portfolio as one page (src/components/text/TextSite.astro). */}
       {config && <TextSite />}

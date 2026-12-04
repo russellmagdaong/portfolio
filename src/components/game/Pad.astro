@@ -1,0 +1,84 @@
+---
+/**
+ * The keypad on a touch screen (Russell, 2026-12-04; docs/superpowers/specs/2026-12-04-mobile-keypad-design.md):
+ * quick access to every thing here, the stick, A (jump) and B (use, go in, zoom in), and the small
+ * buttons for the warp (STREET in a room, HOME on the street), Change UI and, on its side, GO TO.
+ * Upright it is a steel deck under the room; on its side its two halves are the grips of a
+ * handheld (src/styles/pad.css). src/game/pad.ts makes it play; the quick-access buttons are the
+ * room's own [data-go] buttons (src/game/scene.ts, hub.ts).
+ */
+import { discSvg, pillSvg, wellSvg } from './pixel';
+
+export interface PadItem {
+  id: string;
+  label: string;
+  /** A shorter name for the keypad's grid. */
+  short?: string;
+  /** A group of things he walks to the middle of (the hobbies' props, by spot id). */
+  spots?: string[];
+}
+
+interface Props {
+  here: PadItem[];
+  kind: 'hub' | 'scene';
+}
+
+const { here, kind } = Astro.props;
+const A = discSvg(16, { fill: '#ffe24d', rim: '#b39a1e', lit: '#fff6b3' }, 4);
+const B = discSvg(16, { fill: '#ff4d6d', rim: '#a3203f', lit: '#ffb3c1' }, 4);
+const pill = pillSvg(15, 4, 4, 'pad-pill-art');
+---
+
+<div class="pad" data-pad-root role="group" aria-label="Game controls">
+  {
+    here.length > 0 && (
+      <nav class="pad-go" data-pad-grid aria-label="Go to">
+        {here.map((item) => (
+          <button type="button" class="pad-go-btn" data-go={item.id} data-go-to={item.spots?.join(',')}>
+            {item.short ?? item.label}
+          </button>
+        ))}
+      </nav>
+    )
+  }
+  <div class="pad-left">
+    <div class="pad-pills">
+      {
+        here.length > 0 && (
+          <button type="button" class="pad-pill pad-goto" data-pad-goto aria-expanded="false">
+            <Fragment set:html={pill} />
+            <span>GO TO</span>
+          </button>
+        )
+      }
+      <button type="button" class="pad-pill pad-warp" data-pad-key="Escape">
+        <Fragment set:html={pill} />
+        <span>{kind === 'hub' ? 'HOME' : 'STREET'}</span>
+      </button>
+    </div>
+    <div class="pad-stick" data-pad-stick aria-hidden="true">
+      <Fragment set:html={wellSvg(26, 4, 'pad-well')} />
+      <span class="pad-knob" data-pad-knob>
+        <Fragment set:html={discSvg(14, { fill: '#ff4d6d', rim: '#a3203f', lit: '#ffb3c1' }, 4)} />
+      </span>
+    </div>
+  </div>
+  <div class="pad-right">
+    <div class="pad-pills">
+      <button type="button" class="pad-pill pad-switch" data-change-ui>
+        <Fragment set:html={pill} />
+        <span>CHANGE UI</span>
+      </button>
+    </div>
+    <div class="pad-ab">
+      <button type="button" class="pad-btn pad-b" data-pad-key="KeyE" aria-label="B: use">
+        <Fragment set:html={B} />
+        <span class="pad-letter" aria-hidden="true">B</span>
+      </button>
+      <button type="button" class="pad-btn pad-a" data-pad-key="Space" aria-label="A: jump">
+        <Fragment set:html={A} />
+        <span class="pad-letter" aria-hidden="true">A</span>
+      </button>
+    </div>
+  </div>
+</div>

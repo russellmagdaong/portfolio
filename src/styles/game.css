@@ -714,9 +714,10 @@ html.game .here {
   display: none;
 }
 
-/* ---------- Phones held upright: the scene on top, the text below ---------- */
+/* ---------- Narrow windows held upright: the scene on top, the text below ----------
+   Only with a mouse: a touch screen gets the keypad instead (src/styles/pad.css). */
 
-@media (orientation: portrait) and (max-width: 820px) {
+@media (orientation: portrait) and (max-width: 820px) and (pointer: fine) {
   html.game .shell {
     grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
   }
