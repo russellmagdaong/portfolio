@@ -17,10 +17,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * @param {string} path  a path on the dev server ("/projects"), or a full URL (file:///...)
- * @param {{ width?: number, height?: number, mode?: 'text' | 'game', reducedMotion?: boolean }} [opts]
+ * @param {{ width?: number, height?: number, mode?: 'text' | 'game', reducedMotion?: boolean, touch?: boolean }} [opts]
+ *   touch: a phone or tablet: a mobile viewport at 3 device pixels a pixel, with touch, so
+ *   (pointer: coarse) and (hover: none) match.
  */
 export async function openPage(path, opts = {}) {
-  const { width = 1469, height = 887, mode = 'text', reducedMotion = false } = opts;
+  const { width = 1469, height = 887, mode = 'text', reducedMotion = false, touch = false } = opts;
   const profile = mkdtempSync(join(tmpdir(), 'check-edge-'));
   // Port 0: Edge picks a free port and writes it to DevToolsActivePort in its profile, so two
   // check files running at once can never reach each other's browser.
@@ -100,7 +102,8 @@ export async function openPage(path, opts = {}) {
   try {
     await send('Page.enable');
     await send('Runtime.enable');
-    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: touch ? 3 : 1, mobile: touch || width < 600 });
+    if (touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
     if (reducedMotion) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
     const url = /^[a-z]+:/.test(path) ? path : BASE + path;

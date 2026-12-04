@@ -7,6 +7,8 @@
  * it is shown since the tab loaded fresh, and after that he arrives on the street by jeepney
  * (src/game/spot.ts keeps the mark). "Play it in the arcade" and the like still go to their thing.
  */
+// Marks <html> with the keypad layout (data-pad) before anything reads it.
+import './device';
 import { Panels } from './panels';
 import { arriveAt, forgetPlayedOnReload, hasPlayed, markPlayed, putAt, sendByJeepney } from './spot';
 import { initTextSite } from './textsite';
