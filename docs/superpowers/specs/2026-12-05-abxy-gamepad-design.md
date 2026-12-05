@@ -40,14 +40,22 @@ instead of two. Touch screens only (phones and tablets); desktop stays exactly a
     "X Go in" on the street.
   - How to play (corkboard) and the Controls panel list Stick, A, B, X, Y, STREET.
 
+- **Desktop gets one addition: Ctrl slides** (Russell, 2026-12-05). ControlLeft or ControlRight
+  while running is the same slide as touch's B. Nothing else on desktop changes, except one
+  addition to the keyboard How to play and the Controls key rows: "Ctrl slide" *(my call:
+  otherwise nobody finds it)*.
+  - Risk: browsers own Ctrl shortcuts. Ctrl+W (close tab) cannot be blocked by a page.
+  - While the game has focus and he is moving, the game blocks Ctrl+D, Ctrl+S, Ctrl+A and
+    Ctrl+E (they would bookmark, save, select all, or open search mid-run).
+
 ## Non-goals and anti-goals
 
-- **No change to desktop.** Fine pointers keep the keyboard, the Here list, the HUD and every
-  word. No gamepad API, no physical controller support.
+- **No other change to desktop.** Fine pointers keep the keyboard (plus Ctrl), the Here list,
+  the HUD and every other word. No gamepad API, no physical controller support.
 - No new art: the slide frames already exist.
 - Not a redesign of the stick, the pills or the room zoom.
 - A failure even if it works: B warping him out of a room; a deck taller than a third of an
-  upright phone; any pixel of desktop changing.
+  upright phone; any pixel of desktop changing apart from the Ctrl line.
 
 ## Approach (chosen)
 
@@ -58,6 +66,9 @@ instead of two. Touch screens only (phones and tablets); desktop stays exactly a
 
 ## Decided details
 
+- **Slide on the keyboard.** `KEYS.slide = ['ControlLeft', 'ControlRight']` in `input.ts`. In
+  rooms and on the street, a slide key while moving slides; standing, it does nothing (Esc stays
+  desktop's back).
 - **The keypad-only signal.** `pressKey('PadB')` (a code no keyboard sends) through
   `src/game/input.ts`, with listeners receiving `{ pad: true }` as now.
   - `scene.ts` and `hub.ts` handle `PadB`: slide if moving, else back, as above.
@@ -80,7 +91,8 @@ instead of two. Touch screens only (phones and tablets); desktop stays exactly a
   - Y opens and closes the grid in both orientations;
   - tablet buttons are bigger than a phone's;
   - the upright deck is ≤ 36% with no gap above it;
-  - desktop is unchanged (view [368, 222], Here list, keyboard copy).
+  - Ctrl slides on desktop;
+  - desktop is otherwise unchanged (view [368, 222], Here list, keyboard copy apart from Ctrl).
 
 ## Left to the builder
 
