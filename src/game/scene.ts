@@ -11,7 +11,8 @@
  */
 import { Animator, WARP_SPEED, warpInOrder, warpShadow, warpTo, warpedTo } from './sprite';
 import { View, gameOn, loadImage, reducedMotion } from './view';
-import { KEYS, bindKeys, isDown, onPress } from './input';
+import { KEYS, bindKeys, isDown, onPress, setMovingForKeys } from './input';
+import { SLIDE_S, slideRate, slideSpeed } from './slide';
 import { onPadLayout, padLayout } from './device';
 import { type Ui, clamp, contains, drawLayers, loadLayers, outlineOf, outlineOfCell, sliceStarting, slicesNamed } from './layers';
 import { findPath, type Point } from './path';
@@ -195,6 +196,12 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   }
   let turning = false;
   let jumpQueued = false;
+  // A slide under way (src/game/slide.ts): seconds in, starting speed, direction. A jump pressed
+  // near its end waits for it.
+  let slide: { t: number; v0: number; dir: number } | null = null;
+  let jumpAfterSlide = false;
+  let lastSpeed = 0;
+  let onFloor = true;
   let target: Target | null = null;
   let stuck = 0;
   let leaving = false;
@@ -397,8 +404,30 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   registerSpot(() => ({ place: cfg.place.id, id: spotHere() }), standAt);
 
   // --- Keys ---
+  const MOVE_KEYS = [...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down];
+  /** Moving this frame: a move key held, or walking to a target (not a slow nudge). */
+  const movingNow = () => isDown(MOVE_KEYS) || (!!target && (target.speed ?? RUN) > WALK / 2);
+  const startSlide = () => {
+    if (!onFloor || leaving || !movingNow()) return false;
+    target = null;
+    slide = { t: 0, v0: Math.max(lastSpeed, RUN), dir: facing };
+    jumpAfterSlide = false;
+    turning = false;
+    anim.play('slide', { loop: false, restart: true });
+    return true;
+  };
+
   onPress((code, event) => {
     if (!gameOn() || warping) return;
+    // Mid-slide nothing else counts, but a jump pressed as it ends comes when it does.
+    if (slide) {
+      if (KEYS.jump.includes(code) && slide.t >= SLIDE_S - 0.1) jumpAfterSlide = true;
+      return;
+    }
+    if (KEYS.slide.includes(code) || code === 'PadB') {
+      startSlide();
+      return;
+    }
     // The keypad's A with a panel open shuts it (the keyboard's E never reaches here then).
     if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     // Any move puts the room back from a zoom.
@@ -504,10 +533,14 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     const run = !isDown(KEYS.run); // Shift walks
     if (warping) target = null;
     if (dx || dy) target = null;
+    if (slide && (warping || leaving)) slide = null;
 
     let stepX = 0;
     let stepY = 0;
-    if (target) {
+    if (slide) {
+      target = null;
+      stepX = slide.dir * slideSpeed(slide.v0, slide.t) * dt;
+    } else if (target) {
       const next = target.path[0];
       const ex = next.x - x;
       const ey = next.y - y;
@@ -540,6 +573,16 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     if (!blocked(x, ny, z)) y = ny;
     const movedX = x - fromX;
     const moving = Math.abs(movedX) > 0.001 || Math.abs(y - fromY) > 0.001;
+    lastSpeed = dt > 0 ? Math.abs(movedX) / dt : 0;
+    setMovingForKeys(moving && gameOn());
+    if (slide) {
+      slide.t += dt;
+      if (slide.t >= SLIDE_S) {
+        slide = null;
+        if (jumpAfterSlide) jumpQueued = true;
+        jumpAfterSlide = false;
+      }
+    }
 
     // A target he cannot reach is given up.
     if (target && !moving) {
@@ -561,6 +604,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       }
     } else z = support;
     const airborne = z > support + 0.01 || vz > 0;
+    onFloor = !airborne;
 
     // Which way he faces, and what he is doing.
     const running = moving && (target?.speed !== undefined || run);
@@ -588,6 +632,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       turning = false;
       anim.play('death', { loop: false, restart: true });
       warping = 'out';
+    } else if (slide) {
+      // The slide plays out (the tag, sped up to fit; see below).
     } else if (airborne) {
       turning = false;
       if (vz > 0) anim.play('jump', { loop: false, from: 1 });
@@ -601,7 +647,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       else if (anim.tag === 'run') anim.play('run_to_idle', { loop: false });
       else if (anim.tag !== 'run_to_idle' || anim.done) anim.play('idle');
     }
-    if (warping !== 'out' && warping !== 'in') anim.update(dt * 1000);
+    if (warping !== 'out' && warping !== 'in')
+      anim.update(dt * 1000 * (anim.tag === 'slide' ? slideRate(anim.sheet.tags.slide.durations) : 1));
 
     // Walking out the exit leaves the scene.
     const out = exits.find((e) => contains(e, x, y - 1));
@@ -789,6 +836,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   // For checking the game from the browser's console.
   (window as unknown as { gameState: () => object }).gameState = () => ({
     x: Math.round(x), y: Math.round(y), z: Math.round(z), target, near: near?.id ?? null, view: [view.width, view.height], zoom: view.zoomSteps, camX: Math.round(camX), camY: Math.round(camY),
+    slide: !!slide, anim: anim.tag,
   });
   // In development only: stand him somewhere (feet x, y, and height z above the floor), to check
   // which side of the furniture he is drawn on.

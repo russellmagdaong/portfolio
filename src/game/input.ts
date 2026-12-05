@@ -14,6 +14,22 @@ export const KEYS = {
   jump: ['Space'],
   use: ['KeyE', 'Enter', 'NumpadEnter'],
   back: ['Escape'],
+  // A slide while running (src/game/slide.ts). Standing, it does nothing.
+  slide: ['ControlLeft', 'ControlRight'],
+};
+
+/** Codes that are Ctrl itself, which comes with ctrlKey set on its own keydown. */
+const CTRL = new Set(KEYS.slide);
+/**
+ * The browser shortcuts a slide could set off by accident when a letter key goes down while Ctrl is
+ * still held (bookmark, save, select all, search). Blocked only while he is moving; Ctrl+W, closing
+ * the tab, is the browser's alone and no page can stop it.
+ */
+const RUN_SHORTCUTS = new Set(['KeyD', 'KeyS', 'KeyA', 'KeyE']);
+let movingForKeys = false;
+/** The room or the street, each frame: whether he is moving (so Ctrl shortcuts are blocked). */
+export const setMovingForKeys = (moving: boolean) => {
+  movingForKeys = moving;
 };
 
 export const isDown = (keys: string[]) => keys.some((k) => held.has(k));
@@ -39,13 +55,18 @@ export function bindKeys() {
   if (bound) return;
   bound = true;
   window.addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
     // Nor while a popup is open over the game (a certificate up close): its Esc is its own.
     if (elsewhere(event.target) || document.querySelector('dialog[open]')) return;
+    if (event.ctrlKey && !CTRL.has(event.code)) {
+      const playing = document.documentElement.classList.contains('game');
+      if (playing && movingForKeys && RUN_SHORTCUTS.has(event.code)) event.preventDefault();
+      return;
+    }
+    if (event.metaKey || event.altKey) return;
     const game = Object.values(KEYS).some((list) => list.includes(event.code));
     if (!game) return;
     // Space and the arrows would otherwise scroll or press the focused button.
-    if (event.code !== 'Escape' && event.code !== 'Enter') event.preventDefault();
+    if (event.code !== 'Escape' && event.code !== 'Enter' && !CTRL.has(event.code)) event.preventDefault();
     if (!event.repeat) listeners.forEach((l) => l(event.code, event));
     held.add(event.code);
   });

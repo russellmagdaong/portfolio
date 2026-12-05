@@ -12,7 +12,8 @@
 import { padLayout } from './device';
 import { Animator, WARP_SPEED, warpInOrder, warpShadow, warpTo, warpedTo } from './sprite';
 import { View, gameOn, loadImage, reducedMotion } from './view';
-import { KEYS, bindKeys, isDown, onPress } from './input';
+import { KEYS, bindKeys, isDown, onPress, setMovingForKeys } from './input';
+import { SLIDE_S, slideRate, slideSpeed } from './slide';
 import { type Ui, clamp, contains, frameOf, inFront, loadLayers, outlineOf, sliceStarting, slicesNamed } from './layers';
 import { placeTag } from './tag';
 import { registerSpot, takeArrival, takeJeepney } from './spot';
@@ -159,6 +160,9 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
   let plan: Plan | null = null;
   let stuck = 0;
   let leaving = false;
+  // A slide under way (src/game/slide.ts), as in the rooms. Not on a stairway.
+  let slide: { t: number; v0: number; dir: number } | null = null;
+  let lastSpeed = 0;
   let hovered: Destination | null = null;
 
   // Warped here from a room (its Back to street button): he forms out of the sparks outside its
@@ -289,6 +293,17 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
   // --- Keys: run, Shift walks, W/S take a stairway at its end, E goes in, Esc goes home ---
   onPress((code, event) => {
     if (!gameOn() || leaving || ride || arriving || departing) return;
+    if (slide) return;
+    if (KEYS.slide.includes(code) || code === 'PadB') {
+      const moving = isDown([...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down]) || !!plan;
+      if (moving && !onStair) {
+        plan = null;
+        slide = { t: 0, v0: Math.max(lastSpeed, RUN), dir: facing };
+        turning = false;
+        anim.play('slide', { loop: false, restart: true });
+      }
+      return;
+    }
     // The keypad's A with a panel open shuts it.
     if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     if (KEYS.use.includes(code)) {
@@ -399,6 +414,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
   const update = (dt: number) => {
     // Aboard the jeepney, or still forming after a warp, he does not move.
     const still = !!ride || arriving || departing;
+    if (slide && (still || leaving)) slide = null;
     const dx = still ? 0 : (isDown(KEYS.right) ? 1 : 0) - (isDown(KEYS.left) ? 1 : 0);
     const dy = still ? 0 : (isDown(KEYS.down) ? 1 : 0) - (isDown(KEYS.up) ? 1 : 0);
     const run = !isDown(KEYS.run);
@@ -439,7 +455,10 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
       let stepX = dx * (run ? RUN : WALK) * dt;
       let stepY = dy * DEPTH * (run ? 1.5 : 1) * dt;
       const step = plan?.steps[0];
-      if (step?.kind === 'stair') {
+      if (slide) {
+        stepX = slide.dir * slideSpeed(slide.v0, slide.t) * dt;
+        stepY = 0;
+      } else if (step?.kind === 'stair') {
         onStair = { stair: step.stair, t: step.up ? 0 : 1 };
       } else if (step?.kind === 'walk') {
         const ex = step.x - x;
@@ -467,6 +486,12 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
 
     const movedX = x - fromX;
     const moving = Math.abs(movedX) > 0.001 || Math.abs(y - fromY) > 0.001;
+    lastSpeed = dt > 0 ? Math.abs(movedX) / dt : 0;
+    setMovingForKeys(moving && gameOn());
+    if (slide) {
+      slide.t += dt;
+      if (slide.t >= SLIDE_S) slide = null;
+    }
     if (plan && !moving) {
       stuck += dt;
       if (stuck > 0.5) plan = null;
@@ -493,7 +518,9 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
       anim.update(dt * 1000 * WARP_SPEED);
       if (anim.done) warpGone();
     } else {
-      if (turning && !anim.done) {
+      if (slide) {
+        // The slide plays out.
+      } else if (turning && !anim.done) {
         // Let the turn finish.
       } else {
         turning = false;
@@ -501,7 +528,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
         else if (anim.tag === 'run') anim.play('run_to_idle', { loop: false });
         else if (anim.tag !== 'run_to_idle' || anim.done) anim.play('idle');
       }
-      anim.update(dt * 1000);
+      anim.update(dt * 1000 * (anim.tag === 'slide' ? slideRate(anim.sheet.tags.slide.durations) : 1));
     }
 
     const here = doorHere();
@@ -656,6 +683,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
   (window as unknown as { gameState: () => object }).gameState = () => ({
     x: Math.round(x), y: Math.round(y), level, onStair: onStair ? { id: onStair.stair.id, t: onStair.t } : null,
     plan: plan ? plan.steps.map((s) => s.kind) : null, ride: ride?.phase ?? null, view: [view.width, view.height], camX: Math.round(camX), camY,
+    slide: !!slide, anim: anim.tag,
   });
 
   let last = performance.now();
