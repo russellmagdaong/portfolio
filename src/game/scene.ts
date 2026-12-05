@@ -408,7 +408,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   /** Moving this frame: a move key held, or walking to a target (not a slow nudge). */
   const movingNow = () => isDown(MOVE_KEYS) || (!!target && (target.speed ?? RUN) > WALK / 2);
   const startSlide = () => {
-    if (!onFloor || leaving || ui.panels.current || !movingNow()) return false;
+    // Not on the way out of the door either (B twice at the door still leaves).
+    if (!onFloor || leaving || target?.exit || ui.panels.current || !movingNow()) return false;
     target = null;
     slide = { t: 0, v0: Math.max(lastSpeed, RUN), dir: facing };
     jumpAfterSlide = false;
@@ -511,6 +512,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       const id = button.dataset.go ?? '';
       const t = things.find((thing) => thing.opens === id);
       if (warping) return;
+      // Off somewhere else: what was open (a board read up close, say) is put away.
+      if (ui.panels.current && ui.panels.current !== id) ui.panels.close();
       const group = (button.dataset.goTo ?? '').split(',').filter(Boolean).map(sliceOf).filter((s): s is Slice => !!s);
       const slice = group.length ? undefined : sliceOf(id);
       if (t) {

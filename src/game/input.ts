@@ -59,7 +59,9 @@ export function bindKeys() {
     if (elsewhere(event.target) || document.querySelector('dialog[open]')) return;
     if (event.ctrlKey && !CTRL.has(event.code)) {
       const playing = document.documentElement.classList.contains('game');
-      if (playing && movingForKeys && RUN_SHORTCUTS.has(event.code)) event.preventDefault();
+      // Moving, or pressing to move (running into a wall he does not move, but D still repeats).
+      const going = movingForKeys || isDown([...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down]);
+      if (playing && going && RUN_SHORTCUTS.has(event.code)) event.preventDefault();
       return;
     }
     if (event.metaKey || event.altKey) return;

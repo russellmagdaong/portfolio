@@ -85,6 +85,13 @@ export function bindPad() {
       // Keep the focus where it is (a form being typed in keeps it), and never scroll the page.
       event.preventDefault();
       if (finger !== null) return;
+      // B with Go to open closes it, as a controller's B closes a menu, and does nothing else.
+      const open = code === 'PadB' ? root.querySelector<HTMLElement>('[data-pad-grid][data-open]') : null;
+      if (open) {
+        open.removeAttribute('data-open');
+        root.querySelector('[data-pad-y]')?.setAttribute('aria-expanded', 'false');
+        return;
+      }
       finger = event.pointerId;
       button.setPointerCapture(event.pointerId);
       pressKey(code);
