@@ -8,7 +8,7 @@ import { openPage } from './browser.mjs';
 const box = (sel) => `(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return null; const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; })()`;
 const shown = (sel) => `(() => { const el = document.querySelector(${JSON.stringify(sel)}); return !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; })()`;
 
-test('phone upright: the deck shows, is at most 36% of the height, and its grid does not scroll', async () => {
+test('phone upright: the deck shows, is at most 36% of the height, and its grid (behind Y) does not scroll', async () => {
   const p = await openPage('/', { mode: 'game', width: 390, height: 844, touch: true });
   try {
     const r = await p.evaluate(`(() => {
@@ -32,13 +32,13 @@ test('phone upright: the deck shows, is at most 36% of the height, and its grid 
     assert.ok(pad.top >= stage.bottom - 1, 'the deck is under the room');
     const dock = await p.evaluate(box('.dock'));
     assert.ok(dock.bottom <= stage.bottom + 1, 'what is left of the dock (open panels) lies over the room, not under it');
-    assert.equal(await p.evaluate(shown('[data-pad-goto]')), false, 'no GO TO upright: the grid is always there');
+    assert.equal(await p.evaluate(shown('[data-pad-grid]')), false, 'the grid waits behind Y');
   } finally {
     await p.close();
   }
 });
 
-test('phone sideways: grips either side of the room, GO TO closed', async () => {
+test('phone sideways: grips either side of the room, Go to closed', async () => {
   const p = await openPage('/', { mode: 'game', width: 844, height: 390, touch: true });
   try {
     const stage = await p.evaluate(box('[data-stage]'));
@@ -46,8 +46,8 @@ test('phone sideways: grips either side of the room, GO TO closed', async () => 
     const right = await p.evaluate(box('.pad-right'));
     assert.ok(left.right <= stage.left + 1, `left grip ends at ${left.right}, room starts at ${stage.left}`);
     assert.ok(right.left >= stage.right - 1, `right grip starts at ${right.left}, room ends at ${stage.right}`);
-    assert.equal(await p.evaluate(shown('[data-pad-grid]')), false, 'the grid waits behind GO TO');
-    assert.equal(await p.evaluate(shown('[data-pad-goto]')), true);
+    assert.equal(await p.evaluate(shown('[data-pad-grid]')), false, 'the grid waits behind Y');
+    assert.equal(await p.evaluate(shown('.pad-y')), true);
     assert.equal(await p.evaluate(shown('.pad-stick')), true);
   } finally {
     await p.close();
@@ -66,7 +66,7 @@ test('tablet sideways: the same grips, a little bigger', async () => {
   }
 });
 
-test('A and B letters are centred in their buttons', async () => {
+test('A, B, X and Y letters are centred in their buttons', async () => {
   const p = await openPage('/', { mode: 'game', width: 390, height: 844, touch: true });
   try {
     const r = await p.evaluate(`[...document.querySelectorAll('.pad-btn')].map((b) => {
@@ -74,7 +74,7 @@ test('A and B letters are centred in their buttons', async () => {
       const t = b.querySelector('.pad-letter').getBoundingClientRect();
       return { dx: Math.abs(s.left + s.width / 2 - (t.left + t.width / 2)), dy: Math.abs(s.top + s.height / 2 - (t.top + t.height / 2)) };
     })`);
-    assert.equal(r.length, 2);
+    assert.equal(r.length, 4);
     for (const c of r) {
       assert.ok(c.dx <= 2, `off by ${c.dx}px across`);
       assert.ok(c.dy <= 2, `off by ${c.dy}px down`);

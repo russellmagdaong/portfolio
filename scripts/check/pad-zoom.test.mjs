@@ -64,7 +64,7 @@ test('A zooms back out', async () => {
   try {
     await tap(p, '[data-zoom]');
     assert.ok((await zoom(p)) >= 1);
-    await tap(p, '.pad-a');
+    await tap(p, '.pad-x');
     assert.equal(await zoom(p), 0);
   } finally {
     await p.close();
@@ -74,7 +74,7 @@ test('A zooms back out', async () => {
 test('A at a board zooms in', async () => {
   const p = await atPoster();
   try {
-    await tap(p, '.pad-a');
+    await tap(p, '.pad-x');
     assert.ok((await zoom(p)) >= 1);
   } finally {
     await p.close();

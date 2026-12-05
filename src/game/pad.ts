@@ -4,8 +4,9 @@
  *
  * - The stick: dragged, its knob follows the finger inside the well and holds the keys
  *   stickKeys() picks (src/game/stick.ts); let go, it springs back and lets them all go.
- * - A, B and the warp pill hold their key while pressed ([data-pad-key]).
- * - GO TO (on its side) opens the quick-access grid over the room; a pick closes it.
+ * - A (Space), B (PadB, a keypad-only code: slide or back), X (E) and the warp pill hold their key
+ *   while pressed ([data-pad-key]).
+ * - Y opens the quick-access grid over the room; Y again or a pick closes it. It never reaches the game.
  * Each control follows its own finger, so the stick can be held while A is pressed.
  */
 import { pressKey, releaseKey } from './input';
@@ -71,7 +72,7 @@ export function bindPad() {
     resets.push(letGo);
   }
 
-  // --- A, B, and the warp pill: the key held while the finger is down ---
+  // --- A, B, X, and the warp pill: the key held while the finger is down ---
   root.querySelectorAll<HTMLElement>('[data-pad-key]').forEach((button) => {
     const code = button.dataset.padKey ?? '';
     let finger: number | null = null;
@@ -93,15 +94,25 @@ export function bindPad() {
     resets.push(up);
   });
 
-  // --- GO TO: the quick-access grid over the room, on its side ---
-  const goto = root.querySelector<HTMLButtonElement>('[data-pad-goto]');
+  // --- Y: the quick-access grid over the room ---
+  const goto = root.querySelector<HTMLButtonElement>('[data-pad-y]');
   const grid = root.querySelector<HTMLElement>('[data-pad-grid]');
   if (goto && grid) {
     const show = (open: boolean) => {
       grid.toggleAttribute('data-open', open);
       goto.setAttribute('aria-expanded', String(open));
     };
-    goto.addEventListener('click', () => show(!grid.hasAttribute('data-open')));
+    const typing = () => !!document.activeElement?.matches('input, textarea, select, [contenteditable]');
+    const toggle = () => {
+      if (!typing()) show(!grid.hasAttribute('data-open'));
+    };
+    // On the finger's touch, keeping the focus where it is (a form being typed in keeps it).
+    goto.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      toggle();
+    });
+    // A screen reader or a keyboard presses it with a click of its own (no pointer before it).
+    goto.addEventListener('click', (event) => event.detail === 0 && toggle());
     // A pick closes it (its own [data-go] click walks him there).
     grid.addEventListener('click', (event) => {
       if ((event.target as Element).closest('[data-go]')) show(false);

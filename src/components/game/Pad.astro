@@ -1,8 +1,10 @@
 ---
 /**
- * The keypad on a touch screen (Russell, 2026-12-04; docs/superpowers/specs/2026-12-04-mobile-keypad-design.md):
- * quick access to every thing here, the stick, A (use, go in, zoom in, read) and B (jump), and the small
- * buttons for the warp (STREET in a room, HOME on the street), Change UI and, on its side, GO TO.
+ * The keypad on a touch screen (Russell, 2026-12-04; docs/superpowers/specs/2026-12-04-mobile-keypad-design.md),
+ * a controller since 2026-12-05 (docs/superpowers/specs/2026-12-05-abxy-gamepad-design.md): the stick,
+ * four face buttons in a diamond (Y go to, X use / go in / zoom / read, B slide or back, A jump), and
+ * the small buttons for the warp (STREET in a room, HOME on the street) and Change UI. Y opens the
+ * quick-access grid over the room.
  * Upright it is a steel deck under the room; on its side its two halves are the grips of a
  * handheld (src/styles/pad.css). src/game/pad.ts makes it play; the quick-access buttons are the
  * room's own [data-go] buttons (src/game/scene.ts, hub.ts).
@@ -24,8 +26,13 @@ interface Props {
 }
 
 const { here, kind } = Astro.props;
-const A = discSvg(16, { fill: '#ffe24d', rim: '#b39a1e', lit: '#fff6b3' }, 4);
-const B = discSvg(16, { fill: '#ff4d6d', rim: '#a3203f', lit: '#ffb3c1' }, 4);
+// A controller's colours. 14 art pixels across; the styles set how big a pixel is (phone, tablet).
+const face = [
+  { key: 'y', label: 'Y: go to', code: null, colours: { fill: '#ffe24d', rim: '#b39a1e', lit: '#fff6b3' } },
+  { key: 'x', label: 'X: use', code: 'KeyE', colours: { fill: '#3f7fff', rim: '#1f3fa3', lit: '#a6c4ff' } },
+  { key: 'b', label: 'B: slide or back', code: 'PadB', colours: { fill: '#ff4d6d', rim: '#a3203f', lit: '#ffb3c1' } },
+  { key: 'a', label: 'A: jump', code: 'Space', colours: { fill: '#3fbf4f', rim: '#1f7a2c', lit: '#a6f0ae' } },
+];
 const pill = pillSvg(15, 4, 4, 'pad-pill-art');
 ---
 
@@ -43,14 +50,6 @@ const pill = pillSvg(15, 4, 4, 'pad-pill-art');
   }
   <div class="pad-left">
     <div class="pad-pills">
-      {
-        here.length > 0 && (
-          <button type="button" class="pad-pill pad-goto" data-pad-goto aria-expanded="false">
-            <Fragment set:html={pill} />
-            <span>GO TO</span>
-          </button>
-        )
-      }
       <button type="button" class="pad-pill pad-warp" data-pad-key="Escape">
         <Fragment set:html={pill} />
         <span>{kind === 'hub' ? 'HOME' : 'STREET'}</span>
@@ -70,15 +69,29 @@ const pill = pillSvg(15, 4, 4, 'pad-pill-art');
         <span>CHANGE UI</span>
       </button>
     </div>
-    <div class="pad-ab">
-      <button type="button" class="pad-btn pad-b" data-pad-key="Space" aria-label="B: jump">
-        <Fragment set:html={B} />
-        <span class="pad-letter" aria-hidden="true">B</span>
-      </button>
-      <button type="button" class="pad-btn pad-a" data-pad-key="KeyE" aria-label="A: use">
-        <Fragment set:html={A} />
-        <span class="pad-letter" aria-hidden="true">A</span>
-      </button>
+    <div class="pad-diamond">
+      {
+        face.map((b) =>
+          b.code ? (
+            <button type="button" class={`pad-btn pad-${b.key}`} data-pad-key={b.code} aria-label={b.label}>
+              <Fragment set:html={discSvg(14, b.colours, 4)} />
+              <span class="pad-letter" aria-hidden="true">{b.key.toUpperCase()}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              class={`pad-btn pad-${b.key}`}
+              data-pad-y
+              aria-label={b.label}
+              aria-expanded="false"
+              disabled={here.length === 0}
+            >
+              <Fragment set:html={discSvg(14, b.colours, 4)} />
+              <span class="pad-letter" aria-hidden="true">{b.key.toUpperCase()}</span>
+            </button>
+          ),
+        )
+      }
     </div>
   </div>
 </div>

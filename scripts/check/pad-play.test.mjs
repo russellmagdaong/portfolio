@@ -59,11 +59,11 @@ test('a short push walks (slower than a full push)', async () => {
   }
 });
 
-test('stick held and B (jump) pressed together', async () => {
+test('stick held and A (jump) pressed together', async () => {
   const p = await phone();
   try {
     const s = await centre(p, '.pad-stick');
-    const a = await centre(p, '.pad-b');
+    const a = await centre(p, '.pad-a');
     const x0 = (await state(p)).x;
     await p.touch('touchStart', [{ ...s, id: 1 }]);
     await p.touch('touchMove', [{ x: s.x + 45, y: s.y, id: 1 }]);
@@ -110,12 +110,12 @@ test('STREET warps out of a room', async () => {
   }
 });
 
-test('GO TO opens the grid sideways and a pick closes it', async () => {
+test('Y opens the grid sideways and a pick closes it', async () => {
   const p = await phone('/', { width: 844, height: 390 });
   try {
-    await tap(p, '[data-pad-goto]');
+    await tap(p, '.pad-y');
     assert.equal(await p.evaluate(`document.querySelector('[data-pad-grid]').getClientRects().length > 0`), true, 'the grid opened');
-    assert.equal(await p.evaluate(`document.querySelector('[data-pad-goto]').getAttribute('aria-expanded')`), 'true');
+    assert.equal(await p.evaluate(`document.querySelector('.pad-y').getAttribute('aria-expanded')`), 'true');
     await tap(p, '[data-pad-grid] [data-go="pc"]');
     assert.equal(await p.evaluate(`document.querySelector('[data-pad-grid]').getClientRects().length > 0`), false, 'the grid closed');
     assert.ok((await state(p)).target, 'he is on his way');
@@ -124,13 +124,13 @@ test('GO TO opens the grid sideways and a pick closes it', async () => {
   }
 });
 
-test('A closes an open panel', async () => {
+test('X closes an open panel', async () => {
   const p = await phone();
   try {
     await p.evaluate(`document.querySelector('[data-pad-grid] [data-go="mirror"]').click()`);
     assert.ok(await until(p, "document.documentElement.hasAttribute('data-panel-open')"), 'the mirror opened');
-    await tap(p, '.pad-a');
-    assert.ok(await until(p, "!document.documentElement.hasAttribute('data-panel-open')", 4000), 'A closed it');
+    await tap(p, '.pad-x');
+    assert.ok(await until(p, "!document.documentElement.hasAttribute('data-panel-open')", 4000), 'X closed it');
   } finally {
     await p.close();
   }
@@ -144,9 +144,11 @@ test('pad keys do not reach the letter form', async () => {
     assert.ok(await until(p, "document.documentElement.hasAttribute('data-panel-open')", 8000), 'the letter form opened');
     await until(p, `!!document.querySelector('.gpanel[data-open] textarea')`, 4000);
     await p.evaluate(`(() => { const t = document.querySelector('.gpanel[data-open] textarea'); t.value = 'hi'; t.focus(); })()`);
-    await tap(p, '.pad-b');
+    await tap(p, '.pad-a');
+    await tap(p, '.pad-y');
     await wait(150);
     assert.equal(await p.evaluate(`document.activeElement?.tagName`), 'TEXTAREA', 'the form keeps the focus');
+    assert.equal(await p.evaluate(`document.querySelector('[data-pad-grid]').hasAttribute('data-open')`), false, 'Y left the grid shut');
     assert.equal(await p.evaluate(`document.querySelector('.gpanel[data-open] textarea').value`), 'hi');
     assert.equal((await state(p)).z, 0, 'he did not jump');
   } finally {

@@ -11,6 +11,14 @@ html.game[data-pad] .pad {
   --steel: #1a1926;
   --steel-top: #3a3545;
   --steel-low: #0d0b1a;
+  /* Sizes (a phone; tablets below): a face button, how far each sits from the diamond's middle,
+     the stick and its knob, and the face buttons' letters. Whole multiples of the art (14 and 26
+     pixels across) so the pixels stay square. */
+  --b: 56px;
+  --d: 42px;
+  --stick: 104px;
+  --knob: 56px;
+  --letter: 30px;
   font-family: var(--font-pixel);
   color: #e8e9ef;
   user-select: none;
@@ -85,14 +93,16 @@ html.game[data-pad] .pad .pad-pill:active svg {
 /* The stick, seen from above: a knob in a round well. pad.ts moves the knob (--kx, --ky). */
 .pad-stick {
   position: relative;
-  width: 104px;
-  height: 104px;
+  width: var(--stick);
+  height: var(--stick);
   flex: none;
   touch-action: none;
 }
 
 .pad-well {
   display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .pad-knob {
@@ -105,19 +115,38 @@ html.game[data-pad] .pad .pad-pill:active svg {
 
 .pad-knob svg {
   display: block;
+  width: var(--knob);
+  height: var(--knob);
 }
 
-.pad-ab {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
+/* The face buttons, as on a controller: Y top, X left, B right, A bottom. */
+.pad-diamond {
+  position: relative;
+  flex: none;
+  width: calc(2 * var(--d) + var(--b));
+  height: calc(2 * var(--d) + var(--b));
 }
 
 html.game[data-pad] .pad .pad-btn {
+  position: absolute;
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: var(--b);
+  height: var(--b);
   touch-action: none;
+}
+
+html.game[data-pad] .pad .pad-y { left: var(--d); top: 0; }
+html.game[data-pad] .pad .pad-x { left: 0; top: var(--d); }
+html.game[data-pad] .pad .pad-b { left: calc(2 * var(--d)); top: var(--d); }
+html.game[data-pad] .pad .pad-a { left: var(--d); top: calc(2 * var(--d)); }
+
+.pad-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+html.game[data-pad] .pad .pad-btn:disabled {
+  opacity: 0.4;
 }
 
 .pad-btn > * {
@@ -126,7 +155,7 @@ html.game[data-pad] .pad .pad-btn {
 
 .pad-letter {
   place-self: center;
-  font-size: 34px;
+  font-size: var(--letter);
   line-height: 1;
   color: var(--steel-low);
   pointer-events: none;
@@ -134,10 +163,6 @@ html.game[data-pad] .pad .pad-btn {
 
 html.game[data-pad] .pad .pad-btn:active svg {
   translate: 0 2px;
-}
-
-.pad-b {
-  margin-top: 22px;
 }
 
 /* --- Upright: the deck under the room --- */
@@ -149,8 +174,8 @@ html.game[data-pad="upright"] .shell {
 html.game[data-pad="upright"] .pad {
   grid-area: 2 / 1;
   display: grid;
+  position: relative;
   grid-template:
-    "go go go" auto
     "stick warp ab" auto
     "stick switch ab" auto / auto minmax(0, 1fr) auto;
   align-items: center;
@@ -169,9 +194,16 @@ html.game[data-pad="upright"] :is(.pad-left, .pad-right, .pad-pills) {
   display: contents;
 }
 
+/* Y opens the grid over the bottom of the room, just above the deck. */
 html.game[data-pad="upright"] .pad-go {
-  grid-area: go;
-  margin-bottom: 10px;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  padding: 12px;
+  background: var(--steel);
+  box-shadow: 0 0 0 3px var(--steel-top), 0 0 0 6px var(--steel-low);
 }
 
 html.game[data-pad="upright"] .pad-stick {
@@ -188,19 +220,15 @@ html.game[data-pad="upright"] .pad-switch {
   justify-self: center;
 }
 
-html.game[data-pad="upright"] .pad-ab {
+html.game[data-pad="upright"] .pad-diamond {
   grid-area: ab;
-}
-
-/* The grid is always there upright: no GO TO. */
-html.game[data-pad="upright"] .pad .pad-goto {
-  display: none;
 }
 
 /* --- On its side: a handheld, the room between two grips --- */
 
 html.game[data-pad="handheld"] .shell {
-  --grip: clamp(116px, 14vw, 180px);
+  /* Wide enough for the diamond and its padding. */
+  --grip: clamp(152px, 17vw, 200px);
   grid-template:
     minmax(0, 1fr) / calc(var(--grip) + env(safe-area-inset-left)) minmax(0, 1fr)
     calc(var(--grip) + env(safe-area-inset-right));
@@ -241,28 +269,7 @@ html.game[data-pad="handheld"] .pad-pills {
   gap: 4px;
 }
 
-/* A and B on a diagonal, to fit the grip: A up and right, B down and left. */
-html.game[data-pad="handheld"] .pad-ab {
-  position: relative;
-  display: block;
-  width: 108px;
-  height: 112px;
-}
-
-html.game[data-pad="handheld"] .pad .pad-a {
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-
-html.game[data-pad="handheld"] .pad .pad-b {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  margin: 0;
-}
-
-/* GO TO opens the same grid over the room. */
+/* Y opens the same grid over the room. */
 html.game[data-pad="handheld"] .pad-go {
   grid-area: 1 / 2;
   align-self: center;
@@ -273,8 +280,23 @@ html.game[data-pad="handheld"] .pad-go {
   box-shadow: 0 0 0 3px var(--steel-top), 0 0 0 6px var(--steel-low);
 }
 
-html.game[data-pad="handheld"] .pad-go:not([data-open]) {
+html.game[data-pad] .pad-go:not([data-open]) {
   display: none;
+}
+
+/* Tablets: the stick and the face buttons half as big again (Russell, 2026-12-05). */
+@media (min-width: 700px) and (min-height: 600px) {
+  html.game[data-pad] .pad {
+    --b: 84px;
+    --d: 62px;
+    --stick: 156px;
+    --knob: 84px;
+    --letter: 44px;
+  }
+
+  html.game[data-pad="handheld"] .shell {
+    --grip: clamp(220px, 20vw, 280px);
+  }
 }
 
 /* The boards are sized in the art for 5-pixel letters: with the keypad the room is close enough to

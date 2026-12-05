@@ -54,12 +54,12 @@ for (const size of [{ width: 390, height: 844 }, { width: 844, height: 390 }])
     }
   });
 
-test('B jumps and A is use', async () => {
+test('A jumps and X is use', async () => {
   const p = await phone('/');
   try {
-    assert.equal(await p.evaluate(`document.querySelector('.pad-b').dataset.padKey`), 'Space');
-    assert.equal(await p.evaluate(`document.querySelector('.pad-a').dataset.padKey`), 'KeyE');
-    const c = await centre(p, '.pad-b');
+    assert.equal(await p.evaluate(`document.querySelector('.pad-a').dataset.padKey`), 'Space');
+    assert.equal(await p.evaluate(`document.querySelector('.pad-x').dataset.padKey`), 'KeyE');
+    const c = await centre(p, '.pad-a');
     await p.touch('touchStart', [{ ...c, id: 2 }]);
     let jumped = false;
     for (let t = 0; t < 400 && !jumped; t += 30) {
@@ -67,7 +67,7 @@ test('B jumps and A is use', async () => {
       await wait(30);
     }
     await p.touch('touchEnd');
-    assert.ok(jumped, 'B jumped');
+    assert.ok(jumped, 'A jumped');
   } finally {
     await p.close();
   }
@@ -78,7 +78,7 @@ test('the chalkboard too big for the room pops up with A, and A closes it', asyn
   try {
     await goTo(p, 'about');
     assert.equal(await p.evaluate(`document.querySelector('[data-zoom]').textContent.replace(/\\s+/g, ' ').trim()`), 'A READ');
-    await tap(p, '.pad-a');
+    await tap(p, '.pad-x');
     assert.ok(await until(p, `!!document.querySelector('.show-home[data-open] [data-show="about"]')`, 3000), 'the chalkboard popped up');
     const r = await p.evaluate(`(() => {
       const s = document.querySelector('[data-stage]').getBoundingClientRect();
@@ -87,7 +87,7 @@ test('the chalkboard too big for the room pops up with A, and A closes it', asyn
     })()`);
     assert.ok(r.inside, 'the popup fits across the screen');
     assert.ok(r.text.includes('Computer Science'), 'the chalkboard text is in the popup');
-    await tap(p, '.pad-a');
+    await tap(p, '.pad-x');
     assert.ok(await until(p, `!document.documentElement.hasAttribute('data-panel-open')`, 3000), 'A closed it');
     assert.equal(await p.evaluate(`document.querySelector('[data-show="about"]').parentElement.matches('[data-world]')`), true, 'back on the wall');
   } finally {
