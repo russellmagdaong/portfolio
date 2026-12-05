@@ -433,7 +433,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       else if (atExit()) exitNow();
       return;
     }
-    // The keypad's A with a panel open shuts it (the keyboard's E never reaches here then).
+    // The keypad's X with a panel open shuts it (the keyboard's E never reaches here then).
     if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     // Any move puts the room back from a zoom.
     if (zoomed && [...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down].includes(code)) zoomOut();
@@ -792,7 +792,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       const show = atExit() && !leaving && !warping;
       if (ui.exit.hidden === show) ui.exit.hidden = !show;
       if (show) {
-        const key = showPrompt ? '' : padLayout() ? '<kbd class="pad-cap">A</kbd> ' : ui.touch() ? '' : '<kbd>E</kbd> ';
+        const key = showPrompt ? '' : padLayout() ? '<kbd class="pad-cap">X</kbd> ' : ui.touch() ? '' : '<kbd>E</kbd> ';
         const html = `${key}Exit to the street`;
         if (ui.exit.innerHTML !== html) ui.exit.innerHTML = html;
         const p = view.toStage(x - cx, y - z - camY - 38);
@@ -802,7 +802,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     ui.prompt.hidden = !showPrompt;
     if (near && showPrompt) {
       // Over his head, so it never covers the signs and marquees over the thing itself.
-      const html = padLayout() ? `<kbd class="pad-cap">A</kbd> ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
+      const html = padLayout() ? `<kbd class="pad-cap">X</kbd> ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
       if (ui.prompt.innerHTML !== html) ui.prompt.innerHTML = html;
       const p = view.toStage(x - cx, y - z - camY - 38);
       placeTag(ui.prompt, p.x, p.y);
@@ -814,7 +814,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       if (ui.zoom.hidden === !!board) ui.zoom.hidden = !board;
       if (board) {
         const word = zoomed ? 'ZOOM OUT' : boardAction(board) === 'read' ? 'READ' : 'ZOOM IN';
-        const html = `<kbd class="pad-cap">A</kbd> ${word}`;
+        const html = `<kbd class="pad-cap">X</kbd> ${word}`;
         if (ui.zoom.innerHTML !== html) ui.zoom.innerHTML = html;
         // Over the board's top edge; while zoomed the board fills the room, so at the top of it.
         const p = view.toStage(board.x + board.width / 2 - cx, board.y - camY - 3);

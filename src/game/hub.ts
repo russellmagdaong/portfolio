@@ -304,7 +304,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
       } else if (code === 'PadB' && ui.panels.current) ui.panels.close(); // B backs out; never a warp
       return;
     }
-    // The keypad's A with a panel open shuts it.
+    // The keypad's X with a panel open shuts it.
     if ('pad' in event && KEYS.use.includes(code) && ui.panels.current) return ui.panels.close();
     if (KEYS.use.includes(code)) {
       const d = doorHere();
@@ -656,7 +656,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
     }
     if (shown) {
       const at = shown === here && !hovered;
-      const key = padLayout() && at ? '<kbd class="pad-cap">A</kbd> Go in' : ui.touch() ? 'Tap to go in' : at ? '<kbd>E</kbd> Go in' : 'Click to go in';
+      const key = padLayout() && at ? '<kbd class="pad-cap">X</kbd> Go in' : ui.touch() ? 'Tap to go in' : at ? '<kbd>E</kbd> Go in' : 'Click to go in';
       const html = `<strong>${shown.place.title}</strong> <span>${shown.place.label}</span> <em>${key}</em>`;
       if (ui.label.innerHTML !== html) ui.label.innerHTML = html;
       const p = view.toStage(shown.ax - cx, shown.slice.y - camY - 2);

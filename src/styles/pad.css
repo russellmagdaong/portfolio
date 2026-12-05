@@ -314,7 +314,7 @@ html.game[data-pad] .show.in-world[data-fit] .show-heading {
   font-size: 1.5em;
 }
 
-/* ZOOM IN / ZOOM OUT over the board he is at (src/game/scene.ts): a yellow plate like A, the same
+/* ZOOM IN / ZOOM OUT over the board he is at (src/game/scene.ts): a yellow plate, the same
    in every room (the rooms dress their own .prompt, html.game[data-scene] .prompt). */
 html.game .stage .prompt.zoom-tag {
   min-height: 44px;
@@ -336,7 +336,7 @@ html.game .stage .prompt.zoom-tag:active {
   box-shadow: 0 2px 0 #b39a1e;
 }
 
-/* A in a prompt: the keypad's yellow button, as a small round cap. */
+/* X in a prompt: the controller's blue button, as a small round cap. */
 html.game[data-pad] .stage .prompt kbd.pad-cap {
   display: inline-grid;
   place-items: center;
@@ -345,11 +345,11 @@ html.game[data-pad] .stage .prompt kbd.pad-cap {
   padding: 0;
   font: inherit;
   line-height: 1;
-  color: #0d0b1a;
-  background: #ffe24d;
+  color: #fff;
+  background: #3f7fff;
   border: 0;
   border-radius: 50%;
-  box-shadow: inset 0 -2px 0 #b39a1e;
+  box-shadow: inset 0 -2px 0 #1f3fa3;
 }
 
 /* The mirror over the room: the room is only part of the screen here, so the photo takes the
@@ -381,12 +381,12 @@ html.game[data-pad] .mirror-btn {
   font-size: 24px;
 }
 
-/* A board's home is a panel only in the game (read with the keypad's A): the text page has no close. */
+/* A board's home is a panel only in the game (read with the keypad's X): the text page has no close. */
 html:not(.game) .show-close {
   display: none;
 }
 
-/* On the yellow ZOOM / READ plate the A cap is drawn dark, so it still reads as a key. */
+/* On the yellow ZOOM / READ plate the X cap is drawn dark, so it still reads as a key. */
 html.game[data-pad] .stage .prompt.zoom-tag kbd.pad-cap {
   color: #ffe24d;
   background: #0d0b1a;

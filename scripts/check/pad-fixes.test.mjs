@@ -77,7 +77,7 @@ test('the chalkboard too big for the room pops up with A, and A closes it', asyn
   const p = await phone('/about');
   try {
     await goTo(p, 'about');
-    assert.equal(await p.evaluate(`document.querySelector('[data-zoom]').textContent.replace(/\\s+/g, ' ').trim()`), 'A READ');
+    assert.equal(await p.evaluate(`document.querySelector('[data-zoom]').textContent.replace(/\\s+/g, ' ').trim()`), 'X READ');
     await tap(p, '.pad-x');
     assert.ok(await until(p, `!!document.querySelector('.show-home[data-open] [data-show="about"]')`, 3000), 'the chalkboard popped up');
     const r = await p.evaluate(`(() => {
@@ -99,8 +99,8 @@ test('the zoom button shows the A key', async () => {
   const p = await phone('/');
   try {
     await goTo(p, 'poster');
-    assert.equal(await p.evaluate(`document.querySelector('[data-zoom] kbd.pad-cap')?.textContent`), 'A');
-    assert.equal(await p.evaluate(`document.querySelector('[data-zoom]').textContent.replace(/\\s+/g, ' ').trim()`), 'A ZOOM IN');
+    assert.equal(await p.evaluate(`document.querySelector('[data-zoom] kbd.pad-cap')?.textContent`), 'X');
+    assert.equal(await p.evaluate(`document.querySelector('[data-zoom]').textContent.replace(/\\s+/g, ' ').trim()`), 'X ZOOM IN');
     assert.equal(await panelOpen(p), false);
   } finally {
     await p.close();
