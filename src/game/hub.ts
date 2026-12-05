@@ -296,12 +296,12 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
     if (slide) return;
     if (KEYS.slide.includes(code) || code === 'PadB') {
       const moving = isDown([...KEYS.left, ...KEYS.right, ...KEYS.up, ...KEYS.down]) || !!plan;
-      if (moving && !onStair) {
+      if (moving && !onStair && !ui.panels.current) {
         plan = null;
         slide = { t: 0, v0: Math.max(lastSpeed, RUN), dir: facing };
         turning = false;
         anim.play('slide', { loop: false, restart: true });
-      }
+      } else if (code === 'PadB' && ui.panels.current) ui.panels.close(); // B backs out; never a warp
       return;
     }
     // The keypad's A with a panel open shuts it.

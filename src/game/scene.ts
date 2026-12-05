@@ -408,7 +408,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
   /** Moving this frame: a move key held, or walking to a target (not a slow nudge). */
   const movingNow = () => isDown(MOVE_KEYS) || (!!target && (target.speed ?? RUN) > WALK / 2);
   const startSlide = () => {
-    if (!onFloor || leaving || !movingNow()) return false;
+    if (!onFloor || leaving || ui.panels.current || !movingNow()) return false;
     target = null;
     slide = { t: 0, v0: Math.max(lastSpeed, RUN), dir: facing };
     jumpAfterSlide = false;
@@ -425,7 +425,12 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       return;
     }
     if (KEYS.slide.includes(code) || code === 'PadB') {
-      startSlide();
+      if (startSlide() || code !== 'PadB') return;
+      // The keypad's B, standing, backs out: a window, then a zoom, then the door when he is at it.
+      // Never a warp (that is the STREET button): B is the slide button too.
+      if (ui.panels.current) ui.panels.close();
+      else if (zoomed) zoomOut();
+      else if (atExit()) exitNow();
       return;
     }
     // The keypad's A with a panel open shuts it (the keyboard's E never reaches here then).
