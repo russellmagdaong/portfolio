@@ -336,20 +336,48 @@ html.game .stage .prompt.zoom-tag:active {
   box-shadow: 0 2px 0 #b39a1e;
 }
 
-/* X in a prompt: the controller's blue button, as a small round cap. */
-html.game[data-pad] .stage .prompt kbd.pad-cap {
+/* A face button in running text (pixel.ts padCap: the prompts, the ZOOM / READ plate, How to play):
+   the keypad's own pixel disc, its letter near-black like the face buttons' (Russell). */
+html kbd.pad-cap {
+  /* About 1.5 times the text, rounded to whole art pixels (the disc is 14 across, so 2, 3, ... px
+     each) and never under 2: at an odd size its edge blurs back into a smooth circle. */
+  --cap: max(28px, round(1.5em, 14px));
   display: inline-grid;
-  place-items: center;
-  width: 1.3em;
-  height: 1.3em;
+  vertical-align: middle;
+  width: var(--cap);
+  height: var(--cap);
+  margin-right: 0.3em;
   padding: 0;
   font: inherit;
   line-height: 1;
-  color: #fff;
-  background: #3f7fff;
+  color: #0d0b1a;
+  background: none;
   border: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 -2px 0 #1f3fa3;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* On a wall board the text is sized to fit the board (src/game/world.ts): the cap grows with it. */
+html .in-world kbd.pad-cap {
+  --cap: 1.5em;
+}
+
+kbd.pad-cap > * {
+  grid-area: 1 / 1;
+}
+
+kbd.pad-cap svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Its own colour: a tag's own span styles (the street sign's) must not reach it. */
+kbd.pad-cap span {
+  place-self: center;
+  color: #0d0b1a;
+  font-family: var(--font-pixel);
+  /* As on the keypad: the letter is just over half the disc. */
+  font-size: calc(var(--cap) * 0.54);
 }
 
 /* The mirror over the room: the room is only part of the screen here, so the photo takes the
@@ -384,11 +412,4 @@ html.game[data-pad] .mirror-btn {
 /* A board's home is a panel only in the game (read with the keypad's X): the text page has no close. */
 html:not(.game) .show-close {
   display: none;
-}
-
-/* On the yellow ZOOM / READ plate the X cap is drawn dark, so it still reads as a key. */
-html.game[data-pad] .stage .prompt.zoom-tag kbd.pad-cap {
-  color: #ffe24d;
-  background: #0d0b1a;
-  box-shadow: none;
 }

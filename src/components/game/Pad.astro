@@ -9,7 +9,7 @@
  * handheld (src/styles/pad.css). src/game/pad.ts makes it play; the quick-access buttons are the
  * room's own [data-go] buttons (src/game/scene.ts, hub.ts).
  */
-import { discSvg, pillSvg, wellSvg } from './pixel';
+import { FACE, discSvg, pillSvg, wellSvg } from './pixel';
 
 export interface PadItem {
   id: string;
@@ -28,10 +28,10 @@ interface Props {
 const { here, kind } = Astro.props;
 // A controller's colours. 14 art pixels across; the styles set how big a pixel is (phone, tablet).
 const face = [
-  { key: 'y', label: 'Y: go to', code: null, colours: { fill: '#ffe24d', rim: '#b39a1e', lit: '#fff6b3' } },
-  { key: 'x', label: 'X: use', code: 'KeyE', colours: { fill: '#3f7fff', rim: '#1f3fa3', lit: '#a6c4ff' } },
-  { key: 'b', label: 'B: slide or back', code: 'PadB', colours: { fill: '#ff4d6d', rim: '#a3203f', lit: '#ffb3c1' } },
-  { key: 'a', label: 'A: jump', code: 'Space', colours: { fill: '#3fbf4f', rim: '#1f7a2c', lit: '#a6f0ae' } },
+  { key: 'y', label: 'Y: go to', code: null, colours: FACE.y },
+  { key: 'x', label: 'X: use', code: 'KeyE', colours: FACE.x },
+  { key: 'b', label: 'B: slide or back', code: 'PadB', colours: FACE.b },
+  { key: 'a', label: 'A: jump', code: 'Space', colours: FACE.a },
 ];
 const pill = pillSvg(15, 4, 4, 'pad-pill-art');
 ---

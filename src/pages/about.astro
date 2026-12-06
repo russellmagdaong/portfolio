@@ -248,7 +248,7 @@ if (!thesis) throw new Error('src/content/projects/odin.md is missing');
       0 4px 0 2px #000;
   }
 
-  html.game[data-scene='school'] .prompt kbd {
+  html.game[data-scene='school'] .prompt kbd:not(.pad-cap) {
     color: #4a2e1f;
     background: #ffcd78;
   }
@@ -259,7 +259,7 @@ if (!thesis) throw new Error('src/content/projects/odin.md is missing');
     border-color: #996840;
   }
 
-  html.game[data-scene='school'] .prompt.exit-tag:is(:hover, :focus-visible) kbd {
+  html.game[data-scene='school'] .prompt.exit-tag:is(:hover, :focus-visible) kbd:not(.pad-cap) {
     color: #ffcd78;
     background: #4a2e1f;
   }

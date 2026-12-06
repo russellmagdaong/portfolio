@@ -15,7 +15,8 @@ import { View, gameOn, loadImage, reducedMotion } from './view';
 import { KEYS, bindKeys, isDown, onPress, setMovingForKeys } from './input';
 import { SLIDE_S, slideRate, slideSpeed } from './slide';
 import { type Ui, clamp, contains, frameOf, inFront, loadLayers, outlineOf, sliceStarting, slicesNamed } from './layers';
-import { placeTag } from './tag';
+import { placeTag, setHtml } from './tag';
+import { padCap } from '../components/game/pixel';
 import { registerSpot, takeArrival, takeJeepney } from './spot';
 import type { HubBuilding, HubConfig, Layer, Slice } from './types';
 
@@ -650,15 +651,15 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
     if (!shown && jeepLit && jeepHovered) {
       const key = 'Click to ride';
       const html = `<strong>Jeepney</strong> <span>Change UI: text or game</span> <em>${key}</em>`;
-      if (ui.label.innerHTML !== html) ui.label.innerHTML = html;
+      setHtml(ui.label, html);
       const p = view.toStage(jeep.x + jeep.width / 2 - cx, jeep.y - camY - 2);
       placeTag(ui.label, p.x, p.y);
     }
     if (shown) {
       const at = shown === here && !hovered;
-      const key = padLayout() && at ? '<kbd class="pad-cap">X</kbd> Go in' : ui.touch() ? 'Tap to go in' : at ? '<kbd>E</kbd> Go in' : 'Click to go in';
+      const key = padLayout() && at ? `${padCap('x')} Go in` : ui.touch() ? 'Tap to go in' : at ? '<kbd>E</kbd> Go in' : 'Click to go in';
       const html = `<strong>${shown.place.title}</strong> <span>${shown.place.label}</span> <em>${key}</em>`;
-      if (ui.label.innerHTML !== html) ui.label.innerHTML = html;
+      setHtml(ui.label, html);
       const p = view.toStage(shown.ax - cx, shown.slice.y - camY - 2);
       placeTag(ui.label, p.x, p.y);
     }
@@ -674,7 +675,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
     if (stair || jeepKey) {
       const up = stair && level === stair.lower;
       const html = !stair ? '<kbd>E</kbd> Ride the jeepney: change UI' : up ? '<kbd>W</kbd> Up the stairs' : '<kbd>S</kbd> Down the stairs';
-      if (ui.prompt.innerHTML !== html) ui.prompt.innerHTML = html;
+      setHtml(ui.prompt, html);
       const p = view.toStage(x - cx, y - camY - 40);
       placeTag(ui.prompt, p.x, p.y);
     }

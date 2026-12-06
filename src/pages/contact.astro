@@ -256,7 +256,7 @@ import { sceneConfig } from '../game/config';
       0 4px 0 2px #000;
   }
 
-  html.game[data-scene='post-office'] .prompt kbd {
+  html.game[data-scene='post-office'] .prompt kbd:not(.pad-cap) {
     color: #8c1c24;
     background: #ffeebe;
   }
@@ -267,7 +267,7 @@ import { sceneConfig } from '../game/config';
     border-color: #dcb55a;
   }
 
-  html.game[data-scene='post-office'] .prompt.exit-tag:is(:hover, :focus-visible) kbd {
+  html.game[data-scene='post-office'] .prompt.exit-tag:is(:hover, :focus-visible) kbd:not(.pad-cap) {
     color: #ffeebe;
     background: #8c1c24;
   }

@@ -28,3 +28,15 @@ export function placeTag(el: HTMLElement, x: number, y: number) {
   }
   el.style.translate = `${Math.round(left)}px ${Math.round(top)}px`;
 }
+
+const written = new WeakMap<Element, string>();
+
+/**
+ * Writes a tag's HTML only when it changes. Its innerHTML cannot be read back to compare: the
+ * browser writes an <svg> (a pad cap's) back differently, so the tag would be rebuilt every frame.
+ */
+export function setHtml(el: HTMLElement, html: string) {
+  if (written.get(el) === html) return;
+  written.set(el, html);
+  el.innerHTML = html;
+}

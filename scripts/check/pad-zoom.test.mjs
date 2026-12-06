@@ -44,6 +44,31 @@ test('in front of the poster, ZOOM IN shows', async () => {
   }
 });
 
+test('the X cap on ZOOM IN is the X button itself, with a black letter, like every prompt', async () => {
+  const p = await atPoster();
+  try {
+    const cap = await p.evaluate(`(() => {
+      const cap = document.querySelector('[data-zoom] kbd.pad-cap');
+      const art = (svg) => svg && svg.getAttribute('viewBox') + svg.innerHTML;
+      return { same: art(cap.querySelector('svg')) === art(document.querySelector('.pad-btn.pad-x svg')), ink: getComputedStyle(cap.querySelector('span')).color, round: getComputedStyle(cap).borderRadius };
+    })()`);
+    assert.deepEqual(cap, { same: true, ink: 'rgb(13, 11, 26)', round: '0px' });
+  } finally {
+    await p.close();
+  }
+});
+
+test('the ZOOM IN plate is not redrawn every frame while he stands there', async () => {
+  const p = await atPoster();
+  try {
+    await p.evaluate(`window.__zoomWrites = 0; new MutationObserver((m) => (window.__zoomWrites += m.length)).observe(document.querySelector('[data-zoom]'), { childList: true })`);
+    await wait(600);
+    assert.equal(await p.evaluate('window.__zoomWrites'), 0);
+  } finally {
+    await p.close();
+  }
+});
+
 test('ZOOM IN enlarges the board until it fills most of the width', async () => {
   const p = await atPoster();
   try {

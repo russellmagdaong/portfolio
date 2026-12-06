@@ -307,7 +307,7 @@ const mask = (icon: string) => {
       0 4px 0 2px #000;
   }
 
-  html.game[data-scene='store'] .prompt kbd {
+  html.game[data-scene='store'] .prompt kbd:not(.pad-cap) {
     color: #0d0b1a;
     background: #7cf05a;
   }
@@ -318,7 +318,7 @@ const mask = (icon: string) => {
     border-color: #7cf05a;
   }
 
-  html.game[data-scene='store'] .prompt.exit-tag:is(:hover, :focus-visible) kbd {
+  html.game[data-scene='store'] .prompt.exit-tag:is(:hover, :focus-visible) kbd:not(.pad-cap) {
     color: #7cf05a;
     background: #0d0b1a;
   }

@@ -90,3 +90,21 @@ export function pillSvg(w: number, h: number, scale: number, cls = '') {
   }
   return toSvg(rows, { k: OUTLINE, p: '#3a3545', q: '#2a2833' }, scale, cls);
 }
+
+/** The controller's face buttons and their colours (Pad.astro draws them 14 art pixels across). */
+export const FACE = {
+  y: { fill: '#ffe24d', rim: '#b39a1e', lit: '#fff6b3' },
+  x: { fill: '#3f7fff', rim: '#1f3fa3', lit: '#a6c4ff' },
+  b: { fill: '#ff4d6d', rim: '#a3203f', lit: '#ffb3c1' },
+  a: { fill: '#3fbf4f', rim: '#1f7a2c', lit: '#a6f0ae' },
+} satisfies Record<string, DiscColours>;
+export type FaceKey = keyof typeof FACE;
+
+/**
+ * A face button as a small cap in running text (the prompts over him, the ZOOM / READ plate, How to
+ * play): the very disc the keypad draws, with its letter in the face buttons' near-black. Its size
+ * comes from the styles (src/styles/pad.css, kbd.pad-cap).
+ */
+export function padCap(key: FaceKey) {
+  return `<kbd class="pad-cap pad-cap-${key}">${discSvg(14, FACE[key], 1)}<span>${key.toUpperCase()}</span></kbd>`;
+}

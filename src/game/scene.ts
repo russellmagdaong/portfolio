@@ -17,7 +17,8 @@ import { onPadLayout, padLayout } from './device';
 import { type Ui, clamp, contains, drawLayers, loadLayers, outlineOf, outlineOfCell, sliceStarting, slicesNamed } from './layers';
 import { findPath, type Point } from './path';
 import { World } from './world';
-import { placeTag } from './tag';
+import { placeTag, setHtml } from './tag';
+import { padCap } from '../components/game/pixel';
 import { registerSpot, takeArrival } from './spot';
 import type { SceneConfig, Slice } from './types';
 
@@ -795,9 +796,9 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       const show = atExit() && !leaving && !warping;
       if (ui.exit.hidden === show) ui.exit.hidden = !show;
       if (show) {
-        const key = showPrompt ? '' : padLayout() ? '<kbd class="pad-cap">X</kbd> ' : ui.touch() ? '' : '<kbd>E</kbd> ';
+        const key = showPrompt ? '' : padLayout() ? `${padCap('x')} ` : ui.touch() ? '' : '<kbd>E</kbd> ';
         const html = `${key}Exit to the street`;
-        if (ui.exit.innerHTML !== html) ui.exit.innerHTML = html;
+        setHtml(ui.exit, html);
         const p = view.toStage(x - cx, y - z - camY - 38);
         placeTag(ui.exit, p.x, p.y - (showPrompt ? ui.prompt.offsetHeight + 8 : 0));
       }
@@ -805,8 +806,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     ui.prompt.hidden = !showPrompt;
     if (near && showPrompt) {
       // Over his head, so it never covers the signs and marquees over the thing itself.
-      const html = padLayout() ? `<kbd class="pad-cap">X</kbd> ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
-      if (ui.prompt.innerHTML !== html) ui.prompt.innerHTML = html;
+      const html = padLayout() ? `${padCap('x')} ${near.prompt}` : ui.touch() ? `Tap: ${near.prompt}` : `<kbd>E</kbd> ${near.prompt}`;
+      setHtml(ui.prompt, html);
       const p = view.toStage(x - cx, y - z - camY - 38);
       placeTag(ui.prompt, p.x, p.y);
     }
@@ -817,8 +818,8 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
       if (ui.zoom.hidden === !!board) ui.zoom.hidden = !board;
       if (board) {
         const word = zoomed ? 'ZOOM OUT' : boardAction(board) === 'read' ? 'READ' : 'ZOOM IN';
-        const html = `<kbd class="pad-cap">X</kbd> ${word}`;
-        if (ui.zoom.innerHTML !== html) ui.zoom.innerHTML = html;
+        const html = `${padCap('x')} ${word}`;
+        setHtml(ui.zoom, html);
         // Over the board's top edge; while zoomed the board fills the room, so at the top of it.
         const p = view.toStage(board.x + board.width / 2 - cx, board.y - camY - 3);
         placeTag(ui.zoom, p.x, zoomed ? Math.max(p.y, ui.zoom.offsetHeight + 6) : p.y);

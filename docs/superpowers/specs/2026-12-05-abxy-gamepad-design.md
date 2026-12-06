@@ -82,8 +82,10 @@ instead of two. Touch screens only (phones and tablets); desktop stays exactly a
   - The slide only moves him. There is nothing to slide under in the rooms.
 - **Y.** It is handled in `src/game/pad.ts`, like the current GO TO pill, and toggles
   `[data-pad-grid][data-open]`. The grid's styling is the sideways overlay, now used upright too.
-- **The X cap colour.** The prompts' `kbd.pad-cap` turns blue with the letter X. The zoom/read
-  plate keeps its yellow plate with a dark cap.
+- **The X cap colour.** Every prompt's `kbd.pad-cap` turns blue with the letter X, the zoom/read
+  plate included (Russell: "all pop up control guides the same color as the button"). Since then
+  every cap, and How to play's A/B/X/Y, is the button's own pixel disc (`padCap` in
+  `src/components/game/pixel.ts`) with a near-black letter; How to play calls Y's grid "Quick Access".
 - **Tests.** Update `scripts/check/pad-*.test.mjs` to the new mapping. New checks:
   - the diamond's order and colours;
   - B slides while running, and backs out standing;
