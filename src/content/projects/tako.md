@@ -5,9 +5,7 @@ status: shipped
 meta: Android game · Grades 7 to 10 · English or Filipino
 line: Offline math RPG
 gallery:
-  # TODO: swap in TAKO's real logo
-  - src: ../../assets/projects/tako/logo-placeholder.svg
-    alt: Placeholder for the TAKO logo
+  # TODO: put TAKO's real logo here, first, when there is one
   - src: ../../assets/projects/tako/billiard-hall.png
     alt: TAKO's opening area, a pixel-art billiard hall
 stack: [Godot 4, GDScript, SQLite, Supabase, Gemini 2.5 Flash]

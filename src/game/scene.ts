@@ -12,6 +12,7 @@
 import { Animator, WARP_SPEED, warpInOrder, warpShadow, warpTo, warpedTo } from './sprite';
 import { View, gameOn, loadImage, reducedMotion } from './view';
 import { KEYS, bindKeys, isDown, onPress, setMovingForKeys } from './input';
+import { footsteps } from './sound';
 import { SLIDE_S, slideRate, slideSpeed } from './slide';
 import { onPadLayout, padLayout } from './device';
 import { type Ui, clamp, contains, drawLayers, loadLayers, outlineOf, outlineOfCell, sliceStarting, slicesNamed } from './layers';
@@ -658,6 +659,7 @@ export async function runScene(cfg: SceneConfig, ui: Ui) {
     }
     if (warping !== 'out' && warping !== 'in')
       anim.update(dt * 1000 * (anim.tag === 'slide' ? slideRate(anim.sheet.tags.slide.durations) : 1));
+    footsteps(anim.tag, anim.frame, anim.sheet.tags[anim.tag]?.frames ?? 1);
 
     // Walking out the exit leaves the scene.
     const out = exits.find((e) => contains(e, x, y - 1));

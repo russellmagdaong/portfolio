@@ -13,6 +13,8 @@ import { Panels } from './panels';
 import { bindPad } from './pad';
 import { arriveAt, forgetPlayedOnReload, hasPlayed, markPlayed, putAt, sendByJeepney } from './spot';
 import { initTextSite } from './textsite';
+import { initStamps } from './stamps';
+import { initSound } from './sound';
 import { playFrontLeave, playFrontRide } from './frontride';
 import { MAP_PATH, places } from './places';
 import type { Ui } from './layers';
@@ -113,6 +115,12 @@ if (root.classList.contains('choosing')) {
       console.error(error);
       root.classList.remove('choosing');
     });
+}
+
+// --- The game's extras: a stamp for each place, and sound (off until asked for) ---
+if (config) {
+  initStamps(here);
+  initSound(here);
 }
 
 // --- The text page ---

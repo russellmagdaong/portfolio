@@ -22,7 +22,7 @@ const labels = {
   '/about': ['About', 'Profile', 'Thesis'],
   '/tools': ['Games', 'Web', 'Backend', 'Also'],
   '/credentials': ['Awards', 'Certs', 'CTFs', 'Hackathons', 'Academic'],
-  '/contact': ['Socials', 'Write a letter', 'Testimonials'],
+  '/contact': ['Socials', 'Write a letter', 'Letters'],
 };
 for (const [path, want] of Object.entries(labels))
   test(`quick access on ${path}`, async () => {

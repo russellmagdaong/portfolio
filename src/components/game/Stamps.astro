@@ -1,0 +1,37 @@
+---
+/**
+ * Street stamps: one for each place he has been into, collected on a postcard. src/game/stamps.ts
+ * keeps them (localStorage) and marks each [data-stamp] data-got; the last one shows the thanks.
+ * The pictures are the shop signs' own logos.
+ */
+import type { ImageMetadata } from 'astro';
+import { signWords } from '../../data/site';
+import { places } from '../../game/places';
+import Panel from './Panel.astro';
+
+const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/sign-logos/*.png', { eager: true });
+---
+
+<Panel id="stamps" title="Street stamps" gameOnly>
+  <p class="stamps-line" data-stamps-line>Every place on the street has a stamp. Go in to collect it.</p>
+  <ul class="stamps">
+    {
+      places.map((p) => {
+        const logo = logos[`../../assets/sign-logos/${p.id}.png`].default;
+        return (
+          <li class="stamp" data-stamp={p.id} data-sign={p.id}>
+            <a href={p.path}>
+              <img src={logo.src} alt="" width={logo.width * 4} height={logo.height * 4} />
+              <span>{signWords[p.id as keyof typeof signWords]}</span>
+              <span class="sr-only" data-stamp-state>: not collected yet</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <div class="stamps-done" data-stamps-done hidden>
+    <p>That's the whole street. Thanks for walking all of it!</p>
+    <a href="/contact#contact" class="hud-btn">Write me a letter</a>
+  </div>
+</Panel>

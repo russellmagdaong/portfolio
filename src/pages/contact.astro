@@ -16,12 +16,13 @@ import { sceneConfig } from '../game/config';
 
 <Game
   title="Contact"
+  description="Write to Russell Magdaong, or find him on GitHub, LinkedIn and Facebook."
   config={sceneConfig('post-office')}
   here={[{ id: 'contact', label: 'Write a letter' }]}
   go={[
     { id: 'socials', label: 'Socials' },
     { id: 'contact', label: 'Write a letter' },
-    { id: 'testimonials', label: 'Testimonials' },
+    { id: 'testimonials', label: 'Letters' },
   ]}
 >
   <Show id="socials" title="Find me">
@@ -44,9 +45,9 @@ import { sceneConfig } from '../game/config';
     </ul>
   </Show>
 
-  <Show id="testimonials" title="Testimonials" fit={6}>
-    <p class="show-p">Kind words from people I have worked with are still in the post.</p>
-    <p class="postmark"><span>Coming soon</span></p>
+  {/* No testimonials yet, and none made up: until there are, the card asks for one. */}
+  <Show id="testimonials" title="Letters" fit={6}>
+    <p class="show-p">Worked with me? Leave a few words at the counter and I'll pin them up here.</p>
   </Show>
 
   <Panel id="contact" kicker="Counter" title="Send a letter">
@@ -72,30 +73,6 @@ import { sceneConfig } from '../game/config';
     padding-bottom: 0.08em;
     color: #8c1c24;
     border-bottom: calc(var(--px) * 0.5) solid #3c6198;
-  }
-
-  /* COMING SOON, rubber-stamped: a double red box. */
-  .postmark {
-    margin: 0.9em 0 0;
-  }
-
-  .postmark span {
-    display: inline-block;
-    padding: 0.05em 0.5em 0.1em;
-    font-family: var(--font-pixel);
-    font-size: 1.5em;
-    line-height: 1;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #c8372d;
-    border: 0.1em solid currentColor;
-    outline: 0.1em solid currentColor;
-    outline-offset: 0.1em;
-  }
-
-  .show.in-world .postmark {
-    margin-top: 0.7em;
-    padding: 0.2em;
   }
 
   /* ---------- Popups in the post office: a letter form in an airmail envelope ----------

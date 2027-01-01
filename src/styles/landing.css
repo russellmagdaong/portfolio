@@ -441,6 +441,11 @@ html.choosing .landing,
 .landing-logo {
   display: flex;
   margin: 0;
+  font-family: var(--font-title);
+  font-size: 32px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-heading);
   padding-right: 14px;
   border-right: 2px solid var(--color-plate-line);
 }
@@ -576,7 +581,6 @@ html.choosing .landing,
   }
 
   .landing-hint,
-  .landing-logo,
   .landing-last {
     display: none;
   }
@@ -587,9 +591,15 @@ html.choosing .landing,
   }
 
   .landing-top {
+    gap: 10px;
     padding: 8px 12px;
   }
 
+  .landing-logo {
+    padding-right: 10px;
+  }
+
+  .landing-logo,
   .landing-title {
     font-size: 16px;
   }
@@ -605,6 +615,7 @@ html.choosing .landing,
     padding: 12px 14px;
   }
 
+  .landing-logo,
   .landing-title {
     font-size: 16px;
   }

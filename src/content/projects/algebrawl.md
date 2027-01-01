@@ -3,7 +3,7 @@ title: Algebrawl
 tagline: Turn-based fights against famous mathematicians.
 status: shipped
 meta: Web game · started as a Java class project
-line: Fight famous mathematicians
+line: Turn-based math fights
 gallery:
   - src: ../../assets/projects/algebrawl/logo.png
     alt: The Algebrawl logo, with a sword through the lettering

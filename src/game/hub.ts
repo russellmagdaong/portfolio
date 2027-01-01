@@ -13,6 +13,7 @@ import { padLayout } from './device';
 import { Animator, WARP_SPEED, warpInOrder, warpShadow, warpTo, warpedTo } from './sprite';
 import { View, gameOn, loadImage, reducedMotion } from './view';
 import { KEYS, bindKeys, isDown, onPress, setMovingForKeys } from './input';
+import { footsteps } from './sound';
 import { SLIDE_S, slideRate, slideSpeed } from './slide';
 import { type Ui, clamp, contains, frameOf, inFront, loadLayers, outlineOf, sliceStarting, slicesNamed } from './layers';
 import { placeTag, setHtml } from './tag';
@@ -530,6 +531,7 @@ export async function runHub(cfg: HubConfig, ui: Ui) {
         else if (anim.tag !== 'run_to_idle' || anim.done) anim.play('idle');
       }
       anim.update(dt * 1000 * (anim.tag === 'slide' ? slideRate(anim.sheet.tags.slide.durations) : 1));
+      footsteps(anim.tag, anim.frame, anim.sheet.tags[anim.tag]?.frames ?? 1);
     }
 
     const here = doorHere();

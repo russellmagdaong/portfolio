@@ -19,10 +19,11 @@ import Wordmark from '../components/Wordmark.astro';
 import Panel from '../components/game/Panel.astro';
 import Controls from '../components/game/Controls.astro';
 import Pad, { type PadItem } from '../components/game/Pad.astro';
+import Stamps from '../components/game/Stamps.astro';
 import Landing from '../components/Landing.astro';
 import TextSite from '../components/text/TextSite.astro';
 import { hubConfig } from '../game/config';
-import { site, socials } from '../data/site';
+import { about, site, socials } from '../data/site';
 import { versioned } from '../lib/versioned';
 import { MAP_PATH, places } from '../game/places';
 import type { GameConfig } from '../game/types';
@@ -46,6 +47,17 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 const ogImage = Astro.site ? new URL(versioned('/og.png'), Astro.site) : versioned('/og.png');
 const where = config?.kind === 'scene' ? config.place.label : config?.kind === 'hub' ? 'The street' : undefined;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Who the site is about, for search engines.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  description: site.description,
+  affiliation: about.stats.find((s) => s.label === 'School')?.value.split(',')[0],
+  sameAs: socials.filter((s) => s.href.startsWith('http')).map((s) => s.href),
+};
+const personJson = JSON.stringify(person).replace(/</g, '\\u003c');
 // Inside a <script> tag, "</" must not appear as is.
 const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : '';
 ---
@@ -73,6 +85,15 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
     <link rel="icon" href={versioned('/favicon.ico')} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={versioned('/favicon.svg')} />
     <link rel="apple-touch-icon" href={versioned('/apple-touch-icon.png')} />
+
+    <script is:inline type="application/ld+json" set:html={personJson} />
+    {/* Visitor counts (Vercel Web Analytics: no cookies). Only on the published site. */}
+    {import.meta.env.PROD && (
+      <script is:inline>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      </script>
+    )}
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js" />}
 
     <!--
       Shows the game before the first paint, unless the visitor chose the text version. If the
@@ -148,6 +169,7 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
                   <a
                     href={social.href}
                     class="hud-btn"
+                    data-social={social.icon}
                     aria-label={social.label}
                     title={social.label}
                     target={social.href.startsWith('http') ? '_blank' : undefined}
@@ -156,6 +178,14 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
                     <Icon name={social.icon} />
                   </a>
                 ))}
+                {/* With the keypad these two are in the ? panel instead (src/styles/pad.css). */}
+                <button type="button" class="hud-btn hud-extra" data-open-panel="stamps" aria-label="Street stamps" title="Street stamps">
+                  <Icon name="badge" />
+                  <span data-stamp-count>0/6</span>
+                </button>
+                <button type="button" class="hud-btn hud-extra" data-sound aria-label="Sound" aria-pressed="false" title="Sound">
+                  <Icon name="sound" />
+                </button>
                 <button type="button" class="hud-btn" data-open-panel="controls" aria-label="Controls" title="Controls">
                   ?
                 </button>
@@ -165,6 +195,9 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
                 </button>
               </div>
             </div>
+
+            {/* A new stamp, for a moment (src/game/stamps.ts). */}
+            <p class="stamp-note" data-stamp-note role="status" />
 
             {/* On the street: the way home. */}
             {config.kind === 'hub' && (
@@ -226,10 +259,21 @@ const configJson = config ? JSON.stringify(config).replace(/</g, '\\u003c') : ''
           {
             config && (
               <Panel id="controls" title="Controls" gameOnly>
+                <div class="controls-extras">
+                  <button type="button" class="hud-btn" data-sound aria-pressed="false">
+                    <Icon name="sound" />
+                    Sound <span data-sound-word>off</span>
+                  </button>
+                  <button type="button" class="hud-btn" data-open-panel="stamps">
+                    <Icon name="badge" />
+                    Street stamps <span data-stamp-count>0/6</span>
+                  </button>
+                </div>
                 <Controls />
               </Panel>
             )
           }
+          {config && <Stamps />}
         </main>
       </div>
 

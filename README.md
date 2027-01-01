@@ -1,51 +1,52 @@
-# Portfolio
+# russm
 
-Personal portfolio built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), styled like
-an arcade machine: a black CRT face, pixel lettering, flat cyan / magenta / yellow, and a lot of motion.
+My portfolio, built as a small pixel-art game: a made-up Manila street at night where every shop holds one part of it.
+Walk around, or read the same content as an ordinary page.
+
+**Live at [russm.vercel.app](https://russm.vercel.app)**
+
+![The street at night, six lit shops on two levels](src/assets/projects/portfolio/street.png)
+
+## What's in it
+
+- **Game:** a side-on street and six rooms, drawn to a canvas by a small TypeScript engine in `src/game/` (no game
+  library). Keyboard, mouse, or an on-screen controller on phones.
+- **Text version:** one long page with everything on it. It is plain HTML, so it works without JavaScript.
+- **Art:** drawn in Aseprite. The `.aseprite` files also hold the level data: floors, doors and boards are slices.
+- **Extras:** an endless runner in the arcade, a stamp to collect from each place, and sound made in code (off until
+  you turn it on).
+
+Built with [Astro](https://astro.build), TypeScript and [Tailwind CSS](https://tailwindcss.com).
 
 ## Commands
 
-| Command           | What it does                              |
-| :---------------- | :---------------------------------------- |
-| `npm run dev`     | Start the dev server at `localhost:4321`  |
-| `npm run build`   | Build the production site into `dist/`    |
-| `npm run preview` | Preview the production build locally      |
+| Command           | What it does                                                        |
+| :---------------- | :------------------------------------------------------------------ |
+| `npm run dev`     | Start the dev server at `localhost:4321`                            |
+| `npm run build`   | Build the production site into `dist/`                              |
+| `npm run preview` | Preview the production build locally                                |
+| `npm run check`   | Run the browser tests (headless Edge, against the running dev server) |
+| `npm run art`     | Export the Aseprite files into `src/assets/`                        |
 
-If projects or images go missing in the dev server after files are moved or renamed, restart it.
+If a project or image goes missing in the dev server, stop it, delete `.astro/data-store.json` and
+`node_modules/.astro/data-store.json`, and start it again.
 
 ## Where to edit
 
-| What                                                    | Where                        |
-| :------------------------------------------------------ | :--------------------------- |
-| Name, short name, bio, typed lines, tools, contact      | `src/data/site.ts`           |
-| Projects (one Markdown file each)                       | `src/content/projects/`      |
-| Project images (one folder per project)                 | `src/assets/projects/`       |
-| Hero portrait: game sprite and real photo               | `src/assets/hero/`           |
-| Minigame character (sprite sheet, built from GIFs)      | `src/assets/runner/`         |
-| CTF and hackathon certificates (images)                 | `src/assets/certificates/`   |
-| Tool icons                                              | `public/icons/`              |
-| Browser-tab icon and link-preview image                 | `public/`                    |
-| Colours, fonts, panel, button and animation styles      | `src/styles/global.css`      |
-| Scroll-in, heading and spotlight effects                | `src/scripts/effects.ts`     |
-| Page sections                                           | `src/components/`            |
+| What                                                         | Where                       |
+| :----------------------------------------------------------- | :-------------------------- |
+| Name, bio, tools, awards, certificates, contact, résumé link | `src/data/site.ts`          |
+| Projects (one Markdown file each)                            | `src/content/projects/`     |
+| Project images                                               | `src/assets/projects/`      |
+| The photo in the mirror                                      | `src/assets/pics/`          |
+| Certificate images                                           | `src/assets/certificates/`  |
+| The game (street, rooms, controls, sound, stamps)            | `src/game/`                 |
+| The text version                                             | `src/components/text/`      |
+| Colours, fonts and styles                                    | `src/styles/`               |
+| Art sources                                                  | `art/`                      |
+| Browser tests                                                | `scripts/check/`            |
 
-### Your photos
-
-The hero portrait flips between the game sprite and real photos. Put images in `src/assets/pics/` and list the file
-names to use under `photos` in `src/data/site.ts`. List more than one and they fade from one to the next. They are
-cropped to the frame from the top and resized at build time.
-
-### Minigame character
-
-The runner, a cabinet in the arcade (`/projects#runner`), is a pixel sprite of me. The artwork lives in `art/russell.aseprite`: one tag per move,
-and three slices (`feet` for where he stands, `body` and `slide` for the game's two hit boxes). The game animates
-from a sheet exported from that file, `src/assets/runner/russell.png`, with a row each for idle, run, jump, slide
-and death, and reads the frame size, speeds and hit boxes from `russell.json` beside it.
-After changing the sprite in [Aseprite](https://www.aseprite.org), export again (see "Pixel art" below).
-
-The poses and outlines come from the "male hero" animation template by Ozzbit Games, repainted to look like me.
-`scripts/sprite/build-russell.lua` does that repaint and needs the template files, which are not in this
-repository. The obstacles are not images: they are drawn in code, in `src/scripts/runner-obstacles.ts`.
+`DESIGN.md` holds the look and its rules, `PRODUCT.md` who the site is for.
 
 ### Pixel art
 
@@ -64,7 +65,7 @@ slices, layer user data), and `art/BRIEF.md` is the style guide for drawing new 
 
 ### Contact form
 
-The "send a message" form in the Contact section emails you through [Web3Forms](https://web3forms.com), which is
+The letter form at the post office emails you through [Web3Forms](https://web3forms.com), which is
 free and needs no server. Enter your address on their site, they email you an access key, and you paste it into
 `contact.formKey` in `src/data/site.ts`. The key is made to be public, so it is safe in the repository.
 Without a key the form still works, but differently: it opens the visitor's own mail app with their message
@@ -81,9 +82,8 @@ preview for a while, so a new image can take time to show up on links that were 
 
 ### Certificates
 
-Certificates sit behind the buttons in the "Other things" section and only appear when one is pressed.
-To add one, save it as a `.jpg` in `src/assets/certificates/<folder>/` and add a line for it to the `certificates`
-list at the bottom of `src/data/site.ts` (file name, title, one line of detail). PDFs must be exported as images first.
+They hang in the trophy shop. To add one, save it as a `.jpg` in `src/assets/certificates/<folder>/` and add a line for
+it to the `certificates` list in `src/data/site.ts` (file name, title, one line of detail).
 
 ### Adding a project
 
@@ -101,7 +101,7 @@ gallery: # shown in this order; put the logo first
 stack: [Godot 4, GDScript]
 play: https://my-project.example.com # optional
 source: https://github.com/you/my-project # optional
-order: 4 # lower shows first
+order: 5 # lower shows first
 ---
 
 Write the description here in Markdown.
@@ -109,35 +109,6 @@ Write the description here in Markdown.
 
 To add screenshots to an existing project, drop the files in its folder and add entries to its `gallery` list.
 Images narrower than 400px are treated as pixel-art logos: they get a margin and stay sharp when scaled up.
-
-### Styling notes
-
-- The colours are the `--color-*` values at the top of `src/styles/global.css`. Change them there and the whole
-  site follows. Each has one job: cyan is the interface (frames, titles, links), yellow is the thing to press,
-  magenta is for emphasis.
-- Put `data-accent="cyan"` (or `magenta`, `acid`, `violet`) on any element to recolour what is inside it.
-- The fonts are set in the same place: a pixel font for names and titles, a sans for reading, a mono for labels.
-  The pixel font is drawn on an 8px grid, so it is sharpest at 8, 16, 24, 32px and so on.
-- `.panel` is the framed box with pixel-stepped corners. `--bw` is its border width, `--px` the size of a corner
-  step and `--line` the border colour, for example `class="panel [--bw:4px] [--line:var(--accent)]"`.
-  Add `panel-run` for the dashes that chase along its edges and `data-spotlight` for the dots that light up under
-  the pointer.
-- `title-chrome` gives a title the three-band fill of the section headings; `chip` is the small bracketed label.
-- Tool icons must be single-colour SVGs: they are used as masks and take the section's colour.
-
-### Animation notes
-
-- Each section after the hero arrives with a change of picture of its own (scan line, iris, pixel dissolve,
-  interlace, glitch), every time it scrolls into view. Which section gets which is the order of `ARRIVALS` in
-  `src/scripts/effects.ts`; the changes are drawn under "Arrivals" in `src/styles/global.css`.
-- `data-reveal` fades a block up when it scrolls into view (`data-reveal="left"` / `"right"` slide it in from a side).
-- `data-stagger` does the same to each child in turn. `style="--i:2"` moves an item later in the queue.
-- `data-scramble` on a heading inside a `data-reveal` block makes its letters decode into place.
-- While the minigame is being played, everything else on the page that moves by itself holds still, so the game
-  gets the whole of each frame. Something new that animates forever belongs in the `.is-playing` rule in
-  `src/styles/global.css`.
-- Everything respects the visitor's "reduce motion" setting, and the hero's entrance is plain CSS so the first screen
-  never waits on a script.
 
 ## Deploying
 
@@ -147,4 +118,6 @@ from it, so change it if the site moves. If the site will live under a sub-path
 
 ## Credits
 
+- The character's poses come from the "male hero" animation template by Ozzbit Games, repainted. The template files
+  are not in this repository.
 - Tool icons: [Devicon](https://devicon.dev), MIT licence. Logos belong to their respective owners.

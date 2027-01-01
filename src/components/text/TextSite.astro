@@ -85,7 +85,7 @@ const sectionOf: Record<string, { slug: string; label: string }> = {
   school: { slug: 'about', label: 'About' },
   arcade: { slug: 'projects', label: 'Projects' },
   store: { slug: 'tools', label: 'Tools' },
-  'trophy-shop': { slug: 'credentials', label: 'Credentials' },
+  'trophy-shop': { slug: 'credentials', label: 'Awards' },
   'post-office': { slug: 'contact', label: 'Contact' },
 };
 const nav = ['home', 'school', 'arcade', 'store', 'trophy-shop', 'post-office'].map((place) => ({ place, ...sectionOf[place] }));
@@ -140,7 +140,6 @@ const briefs = Object.fromEntries(
 const contactItems = [
   { key: 'contact', label: 'Send a letter' },
   { key: 'socials', label: 'Socials' },
-  { key: 'testimonials', label: 'Testimonials' },
 ];
 ---
 
@@ -267,9 +266,16 @@ const contactItems = [
                   </a>
                 )}
                 {project.data.stack.length > 0 && <span class="t-stack-plate">{project.data.stack.slice(0, 3).join(' · ')}</span>}
-                <button type="button" class="t-textlink" data-play={`arcade:${project.id}`}>
-                  Find it in the arcade
-                </button>
+                {/* This site has no cabinet: the game is the thing itself. */}
+                {project.id === 'portfolio' ? (
+                  <button type="button" class="t-textlink" data-change-ui>
+                    Play it
+                  </button>
+                ) : (
+                  <button type="button" class="t-textlink" data-play={`arcade:${project.id}`}>
+                    Find it in the arcade
+                  </button>
+                )}
               </div>
             </article>
           );
@@ -403,10 +409,6 @@ const contactItems = [
           ))
         }
       </dl>
-      <div slot="testimonials" class="t-soon">
-        <p>Kind words from people I have worked with are still in the post.</p>
-        <p class="t-soon-stamp">Coming soon</p>
-      </div>
     </ScenePanel>
   </Chapter>
 

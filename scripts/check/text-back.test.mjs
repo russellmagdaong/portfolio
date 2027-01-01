@@ -24,7 +24,7 @@ test('the back of the postcard is a letter from Russell', async () => {
 
 test('the nav lists the six places in chapter order', async () => {
   const labels = await page.evaluate(`[...document.querySelectorAll('[data-t-header] nav a[data-goto]')].map((a) => a.textContent.trim())`);
-  assert.deepEqual(labels, ['Home', 'About', 'Projects', 'Tools', 'Credentials', 'Contact']);
+  assert.deepEqual(labels, ['Home', 'About', 'Projects', 'Tools', 'Awards', 'Contact']);
 });
 
 test('the nav bar appears once the street is out of view', async () => {

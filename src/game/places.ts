@@ -10,7 +10,7 @@ export const places: Place[] = [
   { id: 'school', path: '/about', title: 'About', label: 'School' },
   { id: 'arcade', path: '/projects', title: 'Projects', label: 'Arcade' },
   { id: 'store', path: '/tools', title: 'Tools', label: 'PC repair shop' },
-  { id: 'trophy-shop', path: '/credentials', title: 'Credentials', label: 'Trophy shop' },
+  { id: 'trophy-shop', path: '/credentials', title: 'Awards', label: 'Trophy shop' },
   { id: 'post-office', path: '/contact', title: 'Contact', label: 'Post office' },
 ];
 

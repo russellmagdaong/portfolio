@@ -23,7 +23,7 @@ const { hub, here, chapters } = Astro.props;
 
 // Under the street, the one line a visitor reads before scrolling: who sent this postcard.
 const school = about.stats.find((s) => s.label === 'School')?.value;
-const caption = [site.name, school, 'Greetings from a made-up Manila'].filter(Boolean).join(' · ');
+const caption = [site.pitch, school].filter(Boolean).join(' · ');
 
 const px = (n: number) => `${n}`;
 const sheetVars = (s: Sheet) =>
@@ -199,7 +199,15 @@ const ride =
     <span class="t-front-arrow" style={arrowStyle} data-anim={bob && bob.frames > 1 ? '' : undefined} aria-hidden="true"></span>
   </a>
   {ride && <script type="application/json" data-front-ride set:html={JSON.stringify(ride)} />}
-  <p class="t-front-caption">{caption}</p>
+  {/* Who he is and the two things a recruiter comes for, before any scrolling. */}
+  <div class="t-front-foot">
+    <p class="t-front-caption"><strong>{site.name}</strong> <span>{caption}</span></p>
+    <div class="t-front-cta">
+      <a href="#sec-projects" class="t-btn t-btn-primary" data-goto="arcade"><Icon name="play" class="size-4" />See projects</a>
+      {site.resumeUrl && <a href={site.resumeUrl} class="t-btn t-btn-line"><Icon name="resume" class="size-4" />Résumé</a>}
+      <a href="#sec-contact" class="t-btn t-btn-line" data-goto="post-office"><Icon name="email" class="size-4" />Contact</a>
+    </div>
+  </div>
   <ul class="t-front-list" data-front-list>
     {
       buildings.map((b) => (

@@ -9,6 +9,8 @@ export const site = {
   name: 'Russell Magdaong',
   // The short form of the name, used wherever the full one does not fit.
   handle: 'russm',
+  // One line on what he does: the mode chooser and the first screen of the text page.
+  pitch: 'I build games that teach things',
   role: 'Student developer / DOST-SEI scholar / Philippines',
   // Used for search engines and link previews.
   description:
@@ -128,7 +130,7 @@ export const interests: { id: string; label: string; detail: string }[] = [
     label: 'Gamer',
     detail: 'I started gaming very young. That is where my love for video games, and for making them, began.',
   },
-  { id: 'video', label: 'Video editor', detail: 'I edit videos. Portfolio coming soon.' },
+  { id: 'video', label: 'Video editor', detail: 'I edit videos.' },
   { id: 'ctf', label: 'CTF player', detail: 'I take part in capture-the-flag contests.' },
   { id: 'hackathons', label: 'Hackathons', detail: 'I enter hackathons and present at colloquiums.' },
 ];
@@ -178,9 +180,10 @@ export const certificates: {
     items: [
       { file: 'brunnerctf-2026', title: 'BrunnerCTF 2026', detail: '363rd of 1,103 teams, as Billiard Boys' },
       { file: 'boroctf-2026', title: 'boroCTF 2026', detail: 'Rank 121, open division' },
-      { file: 'vishwactf-2026', title: 'VishwaCTF 2026', detail: 'Participant, March 2026' },
-      { file: 'v1t-ctf-2025', title: 'V1T CTF 2025', detail: 'Rank 240, October 2025' },
-      { file: 'deadface-ctf-2025', title: 'DEADFACE CTF 2025', detail: 'Competitor badge, October 2025' },
+      // Left off the site (2027-01-01): they only show taking part. Uncomment a line to bring it back.
+      // { file: 'vishwactf-2026', title: 'VishwaCTF 2026', detail: 'Participant, March 2026' },
+      // { file: 'v1t-ctf-2025', title: 'V1T CTF 2025', detail: 'Rank 240, October 2025' },
+      // { file: 'deadface-ctf-2025', title: 'DEADFACE CTF 2025', detail: 'Competitor badge, October 2025' },
       { file: 'trend-university-ctf-2025', title: 'Trend University Capture the Flag', detail: 'Preliminary round, August 2025' },
     ],
   },

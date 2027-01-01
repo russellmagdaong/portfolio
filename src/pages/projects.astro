@@ -15,7 +15,9 @@ import Runner from '../components/Runner.astro';
 import { sceneConfig } from '../game/config';
 
 const all = await Promise.all(
+  // This site is a project on the text page, but it has no cabinet: here, the whole street is it.
   (await getCollection('projects'))
+    .filter((project) => project.id !== 'portfolio')
     .sort((a, b) => a.data.order - b.data.order)
     .map(async (project) => ({ project, Content: (await render(project)).Content })),
 );
@@ -38,7 +40,7 @@ const here = [
 ];
 ---
 
-<Game title="Projects" config={sceneConfig('arcade')} here={here}>
+<Game title="Projects" description="Games that teach, and a voice assistant: ODIN, TAKO, Algebrawl and NOVA, built by Russell Magdaong." config={sceneConfig('arcade')} here={here}>
   {
     groups.map((group) => (
       <>

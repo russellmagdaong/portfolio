@@ -30,6 +30,7 @@ html.game[data-pad] .pad {
    under the room give way to the deck. */
 html.game[data-pad] .hud-bottom,
 html.game[data-pad] .hud-text,
+html.game[data-pad] .hud-extra,
 html.game[data-pad] .here,
 html.game[data-pad] .dock-switch {
   display: none;
@@ -222,6 +223,29 @@ html.game[data-pad="upright"] .pad-switch {
 
 html.game[data-pad="upright"] .pad-diamond {
   grid-area: ab;
+}
+
+/* The top bar has a phone's width to itself: smaller gaps, and Facebook waits in the post office,
+   so that the ? is never pushed off the edge. */
+@media (max-width: 480px) {
+  html.game[data-pad="upright"] .hud-btn[data-social="facebook"] {
+    display: none;
+  }
+
+  html.game[data-pad="upright"] .hud-top .hud-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  html.game[data-pad="upright"] .hud-where {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+
+  html.game[data-pad="upright"] .hud-where > span {
+    padding-left: 8px;
+  }
 }
 
 /* --- On its side: a handheld, the room between two grips --- */

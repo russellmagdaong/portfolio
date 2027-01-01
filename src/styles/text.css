@@ -348,7 +348,7 @@ html.js .tsite [data-reveal].is-in.is-here {
 .t-front-down {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--front-foot) + 56px);
+  bottom: calc(var(--front-foot) + 86px);
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -395,15 +395,38 @@ html.js .tsite [data-reveal].is-in.is-here {
   }
 }
 
+.t-front-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 14px 24px 12px;
+}
+
 .t-front-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
   margin: 0;
-  padding: 16px 16px 0;
   font-family: var(--font-title);
   font-size: 24px;
   line-height: 1;
-  text-align: center;
+  color: var(--color-text);
+}
+
+.t-front-caption strong {
+  font-size: 32px;
+  font-weight: 400;
   text-transform: uppercase;
-  color: var(--color-soft);
+  color: var(--color-heading);
+}
+
+.t-front-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .t-front-list {
@@ -1887,7 +1910,7 @@ html[data-side="folded"] .t-side-fold-closed {
 }
 
 .t-panel[data-material="cabinet"] .t-items {
-  padding: 8px 0;
+  padding: 4px 0;
   border-right: 2px solid #33296b;
 }
 
@@ -1897,7 +1920,8 @@ html[data-side="folded"] .t-side-fold-closed {
 
 .t-panel[data-material="cabinet"] .t-item {
   grid-template-columns: 14px 1fr;
-  padding: 5px 10px 5px 8px;
+  /* Six projects fit the cabinet without scrolling. */
+  padding: 2px 10px 2px 8px;
   color: #b3b6c9;
 }
 
@@ -2743,29 +2767,6 @@ html:not(.game) .cert-frame img {
 
 .t-panel[data-material="airmail"] .t-lines a {
   color: #263f6c;
-}
-
-/* Testimonials: none yet, and none made up. The note, and COMING SOON rubber-stamped in red. */
-.t-soon p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #2c1c16;
-}
-
-.t-soon .t-soon-stamp {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 4px 12px 6px;
-  font-family: var(--font-pixel);
-  font-size: 28px;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #c8372d;
-  border: 2px solid currentColor;
-  box-shadow: 0 0 0 2px #fff1d2, 0 0 0 4px currentColor;
-  rotate: -4deg;
 }
 
 /* --- Footer --- */

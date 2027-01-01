@@ -12,7 +12,6 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
 import type { HubConfig } from '../game/types';
-import Wordmark from './Wordmark.astro';
 
 interface Props {
   /** The street, drawn live behind the game side. Left out on the street itself (it uses game-config). */
@@ -37,8 +36,8 @@ const photo = pics[`../assets/pics/${site.photos[0]}`]?.default;
         <span class="landing-postcard-postmark" data-postmark aria-hidden="true">{site.postmark}</span>
       </p>
       <p class="landing-copy">
-        Want a plain ol' portfolio? Same projects, tools and certificates, on one page you can scroll, skim and
-        Ctrl+F. No controls to learn.
+        I'm a 4th-year CS student and {site.pitch}. Here is everything on one page
+        you can scroll, skim and Ctrl+F.
       </p>
       <button type="button" class="landing-go" data-choose="text">
         <span class="landing-cursor" aria-hidden="true"></span>
@@ -72,7 +71,7 @@ const photo = pics[`../assets/pics/${site.photos[0]}`]?.default;
   <div class="landing-seam" aria-hidden="true"></div>
 
   <header class="landing-top">
-    <p class="landing-logo"><Wordmark size={24} /></p>
+    <p class="landing-logo">{site.name}</p>
     <h1 id="landing-title" class="landing-title" aria-label={heading}>
       {
         [...heading].map((ch, i) => (

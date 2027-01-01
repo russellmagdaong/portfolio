@@ -351,6 +351,122 @@ html.game .stage {
   }
 }
 
+/* The sound switch: waves only while it is on. */
+[data-sound][aria-pressed='false'] [data-waves] {
+  display: none;
+}
+
+[data-sound][aria-pressed='true'] {
+  color: var(--color-acid);
+}
+
+.controls-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.controls-extras .hud-btn {
+  height: 44px;
+}
+
+/* ---------- Street stamps (src/components/game/Stamps.astro) ---------- */
+
+.stamp-note {
+  position: absolute;
+  top: calc(max(0.75rem, env(safe-area-inset-top)) + 56px);
+  left: 50%;
+  z-index: 3;
+  margin: 0;
+  padding: 10px 14px;
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--color-acid);
+  border: 2px solid var(--ink);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.stamp-note:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-note {
+    animation: stamp-note 0.25s steps(4);
+  }
+}
+
+@keyframes stamp-note {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.stamps-line,
+.stamps-done p {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.stamp a {
+  display: grid;
+  grid-template-rows: 60px auto;
+  place-items: center;
+  gap: 10px;
+  padding: 14px 6px 12px;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+  color: #b3b6c9;
+  background: #0d0b1a;
+  border: 4px dotted #4b4c64;
+}
+
+.stamp img {
+  height: auto;
+  image-rendering: pixelated;
+  filter: grayscale(1) brightness(0.55);
+}
+
+.stamp[data-got] a {
+  color: #fff;
+  border-color: var(--sign);
+}
+
+.stamp[data-got] img {
+  filter: none;
+}
+
+.stamp a:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stamp a:hover {
+    color: var(--color-acid);
+  }
+}
+
 /* ---------- Content in the scene (src/game/world.ts) ---------- */
 
 /* --px is the size of one art pixel in CSS pixels, so the text grows with the art. */
@@ -785,7 +901,8 @@ html.game .here {
     display: none;
   }
 
-  .hud-text {
+  .hud-text,
+  .hud-extra {
     display: none;
   }
 

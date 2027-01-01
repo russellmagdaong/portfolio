@@ -139,6 +139,8 @@ export function runLanding(setMode: (game: boolean) => void, { reopened = false 
     try {
       sessionStorage.setItem('mode-chosen', side);
     } catch {}
+    // Counted as a page view of its own, so the stats show which version people pick.
+    window.va?.('pageview', { path: `/chose/${side}`, route: '/chose/[mode]' });
     window.removeEventListener('keydown', onKey, true);
     const open = () => {
       // The game starts drawing behind the chooser as it fades. Off before setMode: its
